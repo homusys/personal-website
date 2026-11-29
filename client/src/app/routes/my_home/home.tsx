@@ -7,7 +7,7 @@ import MouseGlow from "../../components/mouse_glow/mouse-glow";
 import AppLayout from "../../layouts/app_layout/app_layout";
 import "./home.css";
 
-import experienceData from "./experience.json";
+import experienceData from "@api/experience.json";
 
 export default function Home() {
 	const FULLNAME = "Carl Arzadon";
