@@ -97,4 +97,8 @@
   <symbol id="circle-bold" viewBox="0 0 24 24">
     <path fill="currentColor" d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10s10-4.47 10-10S17.53 2 12 2" />
   </symbol>  
+
+  <symbol id="arrow-up-small" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m16 11l-4-4l-4 4m4-4v10" />
+  </symbol>  
 </svg>

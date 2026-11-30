@@ -19,4 +19,28 @@
     flex-direction: column;
     margin: 12px 24px;
   }
+
+  & > footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px 12px 24px;
+    color: #9a9aa6;
+
+    & > .back__to__top {
+      background-color: transparent;
+      border: 0;
+      color: var(--secondary);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 0;
+
+      &:hover,
+      &:active {
+        color: var(--accent);
+      }
+    }
+  }
 }
