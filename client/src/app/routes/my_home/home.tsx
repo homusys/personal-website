@@ -3,7 +3,6 @@ import MouseGlow from "../../components/mouse_glow/mouse-glow";
 import AppLayout from "../../layouts/app_layout/app_layout";
 import ExperienceSection from "./sections/experience/experience";
 import HeroSection from "./sections/hero/hero";
-import "./home.css";
 
 export default function Home() {
   const FULLNAME = "Carl Arzadon";
