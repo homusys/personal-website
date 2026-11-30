@@ -2,15 +2,21 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 8px;
-  padding: 12px 24px;
+
   position: relative;
 
-  @media screen and (min-width: 768px) {
-    max-width: 75vw;
+  /* base = phones */
+  @media (min-width: 30em) {
+    /* 480px */
   }
 
-  @media screen and (min-width: 1024px) {
-    max-width: 50vw;
+  @media (min-width: 40em) {
+    /* 640px */
+  }
+
+  & > .layout__children {
+    display: flex;
+    flex-direction: column;
+    margin: 12px 24px;
   }
 }

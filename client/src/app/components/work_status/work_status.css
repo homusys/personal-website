@@ -1,0 +1,11 @@
+.work__status {
+  border: 2px solid var(--tertiary);
+  border-radius: 500px;
+  padding: 0.2rem 0.4rem;
+  color: var(--tertiary);
+  fill: var(--tertiary);
+  display: flex;
+  flex-direction: row;
+  font-size: 0.6rem;
+  gap: var(--common-gap);
+}
