@@ -18,6 +18,7 @@
   --common-gap: 8px;
   --section-top-margin: 2rem;
 
+  --icon--size-xs: 0.5rem;
   --icon--size-s: 1rem;
   --icon--size-m: 1.5rem;
   --icon--size-l: 2rem;
@@ -108,6 +109,23 @@ ul {
   &.icon__button--size-l {
     width: 38px;
   }
+}
+
+.icon {
+  display: block;
+  aspect-ratio: 1 / 1;
+}
+.icon--size-xs {
+  width: var(--icon--size-xs);
+}
+.icon--size-s {
+  width: var(--icon--size-s);
+}
+.icon--size-m {
+  width: var(--icon--size-m);
+}
+.icon--size-l {
+  width: var(--icon--size-l);
 }
 
 #root {
