@@ -3,6 +3,7 @@ import MouseGlow from "../../components/mouse_glow/mouse-glow";
 import AppLayout from "../../layouts/app_layout/app_layout";
 import ExperienceSection from "./sections/experience/experience";
 import HeroSection from "./sections/hero/hero";
+import OtherSection from "./sections/others/others";
 
 export default function Home() {
   const FULLNAME = "Carl Arzadon";
@@ -46,6 +47,7 @@ export default function Home() {
           heroIntroduction={INTRO}
         />
         <ExperienceSection />
+        <OtherSection />
       </AppLayout>
     </>
   );
