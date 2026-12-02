@@ -37,7 +37,6 @@
 
   /* Common sizes */
   --common-border-radius: 6px;
-  --common-border: 1px solid var(--secondary-light);
   --common-gap: 8px;
   --section-top-margin: 2rem;
 
@@ -160,7 +159,6 @@ ul {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: var(--common-border);
   border-radius: var(--common-border-radius);
 
   &.icon__button--size-s {

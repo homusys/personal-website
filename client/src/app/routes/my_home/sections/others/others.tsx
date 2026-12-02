@@ -6,7 +6,7 @@ export default function OtherSection() {
       <hgroup>
         <span className="eyebrows font-mono fs-small">THE OTHER STUFF</span>
         <h2 className="fs-heading font-display">Want to know me a bit more?</h2>
-        <p className="">
+        <p>
           Where I'm from, what I tinker with after hours, and what I'm into
           lately.
         </p>

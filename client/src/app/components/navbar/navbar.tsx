@@ -7,7 +7,7 @@ export default function NavBar() {
       <a href="/" className="nav__link">
         <span className="font-display"> Carl </span>
       </a>
-      <div className="nav__spacer"></div>
+      <div className="spacer"></div>
       <nav className="nav">
         <ul className="nav__links">
           <li>
