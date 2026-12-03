@@ -1,0 +1,58 @@
+section.role {
+  display: flex;
+  flex-direction: column;
+
+  padding: 1.5rem 0;
+
+  gap: var(--common-gap);
+
+  border-top: 1px solid var(--divider);
+  border-bottom: 1px solid var(--divider);
+
+  & .email__container {
+    display: flex;
+    color: var(--accent);
+    justify-content: space-between;
+    width: fit-content;
+
+    & > span,
+    & > button {
+      background-color: transparent;
+      border: 1px dashed var(--accent);
+      border-radius: var(--common-border-radius);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    & > .email {
+      border-right: 0;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      gap: 0.4rem;
+      padding: 0.4rem 0.4rem 0.4rem 0.8rem;
+    }
+
+    & > .email__copy {
+      padding: 0.4rem 0.8rem 0.4rem 0.4rem;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      color: var(--accent);
+    }
+  }
+
+  & .links__container {
+    display: flex;
+    flex-direction: row;
+    gap: var(--common-gap);
+    align-items: center;
+
+    & > button {
+      background-color: rgba(110, 75, 168, 0.2);
+      border: 1px solid var(--secondary);
+      border-radius: var(--common-border-radius);
+      padding: 0.4rem 0.8rem;
+      color: var(--white);
+    }
+  }
+}

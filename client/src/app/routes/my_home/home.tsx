@@ -4,6 +4,7 @@ import AppLayout from "../../layouts/app_layout/app_layout";
 import ExperienceSection from "./sections/experience/experience";
 import HeroSection from "./sections/hero/hero";
 import OtherSection from "./sections/others/others";
+import RoleSection from "./sections/role/role";
 
 export default function Home() {
   const FULLNAME = "Carl Arzadon";
@@ -48,6 +49,7 @@ export default function Home() {
         />
         <ExperienceSection />
         <OtherSection />
+        <RoleSection />
       </AppLayout>
     </>
   );
