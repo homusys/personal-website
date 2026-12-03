@@ -14,7 +14,9 @@ function HeroLink({ text, href, iconRef, emphasize }: HeroLinkProps) {
   return (
     <a
       href={href}
-      className={emphasize ? "hero__link link--strong-true" : "hero__link"}
+      className={
+        emphasize ? "hero__link link--strong-true text__shadow" : "hero__link "
+      }
       target="_blank"
     >
       {text && <span>{text}</span>}

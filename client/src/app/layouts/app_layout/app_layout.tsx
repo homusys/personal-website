@@ -10,9 +10,11 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
       <div className="layout__children">{children}</div>
       <footer>
-        <span className="copyright">© 2026 Carl Arzadon</span>
-        <button className="back__to__top font-mono">
-          <svg className="icon icon--size-m">
+        <span className="copyright fs-micro text__shadow">
+          © 2026 Carl Arzadon
+        </span>
+        <button className="back__to__top font-mono text__shadow">
+          <svg className="icon icon--size-m icon__shadow">
             <use href="icons.svg#arrow-up-small" />
           </svg>
           back to top
