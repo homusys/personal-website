@@ -29,14 +29,20 @@ function HeroLink({ text, href, iconRef, emphasize }: HeroLinkProps) {
 
 type HeroSectionProps = {
   heroFullname: string;
-  heroRoles: string;
+  heroHeadline: string;
+  heroSubHeadline: string;
+  heroBio: string;
   heroIntroduction: string;
+  heroQuickFacts: string[];
 };
 
 export default function HeroSection({
   heroFullname,
-  heroRoles,
+  heroHeadline,
+  heroSubHeadline,
+  heroBio,
   heroIntroduction,
+  heroQuickFacts,
 }: HeroSectionProps) {
   const [isRunning, setIsRunning] = useState(true);
 
@@ -73,8 +79,14 @@ export default function HeroSection({
           {heroAnimatedMainText}
         </h1>
       </div>
-      <div className="hero__roles text__shadow">{heroRoles}</div>
-      <div className="hero__intro text__shadow">{heroIntroduction}</div>
+      <div className="hero__headline text__shadow fs-headline">
+        {heroHeadline}
+      </div>
+      <div className="hero__subheadline text__shadow fs-small">
+        {heroSubHeadline}
+      </div>
+      <div className="hero__bio text__shadow fs-body">{heroBio}</div>
+      <div className="hero__intro text__shadow fs-body">{heroIntroduction}</div>
       <div className="hero__links">
         <HeroLink
           text="Resume"
@@ -100,6 +112,13 @@ export default function HeroSection({
           iconRef="icons.svg#email"
           emphasize={false}
         />
+      </div>
+      <div className="hero__quick__facts text__shadow fs-meta">
+        {heroQuickFacts.map((fact, index) => (
+          <span key={`fact_${index}`}>
+            {fact} {index < heroQuickFacts.length - 1 ? " • " : ""}
+          </span>
+        ))}
       </div>
     </section>
   );

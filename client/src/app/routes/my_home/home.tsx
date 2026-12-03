@@ -8,10 +8,18 @@ import RoleSection from "./sections/role/role";
 
 export default function Home() {
   const FULLNAME = "Carl Arzadon";
-  const ROLES = `${getCurrentAge()} y/o computer engineering graduate from the Philippines.`;
+  const HEADLINE =
+    "Full-stack engineer with a strong focus on backend and database development";
+  const SUB_HEADLINE = "with hands-on embedded programming experience";
+  const BIO = `${getCurrentAge()} y/o computer engineering graduate from the Philippines.`;
   const INTRO =
     "I have a strong interest in both software and hardware and enjoy \
   integrating both into one system.";
+  const QUICK_FACTS = [
+    "Urdaneta City, PH",
+    "BS CpE, 2026",
+    "Open to part-time & remote roles",
+  ];
 
   /**
    * Calculate my current age. If either monthCompare or dayCompare are are false
@@ -44,8 +52,11 @@ export default function Home() {
       <AppLayout>
         <HeroSection
           heroFullname={FULLNAME}
-          heroRoles={ROLES}
+          heroHeadline={HEADLINE}
+          heroSubHeadline={SUB_HEADLINE}
+          heroBio={BIO}
           heroIntroduction={INTRO}
+          heroQuickFacts={QUICK_FACTS}
         />
         <ExperienceSection />
         <OtherSection />
