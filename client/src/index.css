@@ -86,7 +86,25 @@ button {
 }
 
 ul {
+  list-style: none;
   list-style-type: none;
+  padding: 0;
+}
+
+.sq li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.sq li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  border: 1px dashed var(--secondary);
 }
 
 .font-display {

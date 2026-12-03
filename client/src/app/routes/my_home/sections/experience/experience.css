@@ -40,7 +40,7 @@ section.experience {
       border: 1px solid var(--secondary);
       border-radius: var(--common-border-radius);
       color: var(--black);
-      padding: 1vw;
+      padding: 1.5rem;
       z-index: 1;
 
       & svg.icon {
@@ -58,20 +58,26 @@ section.experience {
 
       & > .item__accomplishments {
         margin-top: var(--common-gap);
-        padding-left: 1.2rem;
-        list-style-type: disc;
         hyphens: auto;
         overflow-y: hidden;
-
         position: relative;
 
         & > li {
           margin-top: var(--common-gap);
           margin-bottom: var(--common-gap);
+          position: relative;
+          padding-left: 1.2rem;
         }
 
-        & > li::marker {
-          color: var(--secondary);
+        & > li::before {
+          content: "";
+          position: absolute;
+          left: 3px;
+          top: 0.45rem;
+          width: 8px;
+          height: 8px;
+          box-sizing: border-box;
+          border: 1px dashed var(--secondary);
         }
       }
 
