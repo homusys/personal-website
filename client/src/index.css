@@ -54,6 +54,12 @@
   --fs-small: 0.875rem;
   --fs-meta: clamp(0.75rem, 0.7054rem + 0.2232vw, 0.8125rem);
   --fs-micro: 0.75rem;
+
+  /* Breakpoints and screen sizes */
+  --bp-30: 30em;
+  --bp-40: 40em;
+
+  --max-width: 48rem;
 }
 
 *,
@@ -214,7 +220,8 @@ ul {
 }
 
 #root {
-  max-width: 100%;
+  min-width: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: center;
 }

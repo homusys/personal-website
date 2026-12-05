@@ -1,16 +1,26 @@
-.header {
+.header__wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+
   background-color: color-mix(in srgb, var(--primary), transparent);
   backdrop-filter: blur(12px);
-  font-size: 1.5rem;
-  width: 100%;
+  border-bottom: 1px solid var(--secondary);
+  min-width: 100%;
+
   position: sticky;
   top: 0;
   z-index: 99;
+}
+
+.header {
+  flex-grow: 1;
+  font-size: 1.5rem;
 
   display: flex;
   flex-direction: row;
 
-  /* border-bottom: 1px solid var(--secondary); */
+  max-width: var(--max-width);
   padding: 12px 24px;
 
   & > .nav__link {
