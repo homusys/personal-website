@@ -13,13 +13,16 @@ section.experience {
     position: relative;
     z-index: 0;
 
+    user-select: none;
+
     & > button {
       flex: 1 1 0;
-      padding: 0.2rem;
+      padding: 0.4rem 0.8rem;
       border: none;
       border-radius: var(--common-border-radius);
       cursor: pointer;
       transition: all 150ms ease;
+      font-weight: 600;
 
       &.active {
         color: var(--white);
@@ -42,6 +45,10 @@ section.experience {
       color: var(--black);
       padding: 1.5rem;
       z-index: 1;
+
+      & .item__title {
+        font-weight: 600;
+      }
 
       & svg.icon {
         aspect-ratio: 1/1;

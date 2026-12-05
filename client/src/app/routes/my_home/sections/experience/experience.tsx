@@ -82,14 +82,14 @@ function ExperienceFilterButtonGroup({
     <div className="experience__filter__button__group box__shadow">
       <button
         data-index={0}
-        className={`${filterState === "work" ? "active" : ""} text-header`}
+        className={`${filterState === "work" ? "active" : ""} text-header fs-small`}
         onClick={onClickHandle}
       >
         Work
       </button>
       <button
         data-index={1}
-        className={`${filterState === "academic" ? "active" : ""}`}
+        className={`${filterState === "academic" ? "active" : ""} fs-small`}
         onClick={onClickHandle}
       >
         Academic
@@ -142,7 +142,7 @@ function ExperienceItem({ data }: ExperienceItemProps) {
 
   return (
     <div className="experience__item box__shadow">
-      <h3 className="item__title">{data.title}</h3>
+      <h3 className="item__title fs-title">{data.title}</h3>
       <div className="item__group">
         <span className="icon__span">
           <svg className="icon">
@@ -172,7 +172,9 @@ function ExperienceItem({ data }: ExperienceItemProps) {
       </span>
       <ul className="item__accomplishments">
         {data.accomplishments.map((entry: string, index: number) => (
-          <li key={index}>{entry}</li>
+          <li key={index} className="fs-body">
+            {entry}
+          </li>
         ))}
       </ul>
 
