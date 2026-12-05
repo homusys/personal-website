@@ -17,8 +17,7 @@ export default function NavBar() {
 
             <li>
               <a href="" className="strong">
-                {" "}
-                Message me{" "}
+                Message me
               </a>
             </li>
           </ul>
