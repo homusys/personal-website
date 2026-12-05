@@ -8,6 +8,7 @@
     display: flex;
     flex-direction: column;
     grid-column: 1 / span 4;
+    user-select: none;
 
     @media screen and (min-width: 40em) {
       grid-column: 4 / span 1;
@@ -39,6 +40,7 @@
     font-weight: 600;
     grid-column: 1 / span 4;
     margin-top: var(--common-gap);
+    user-select: none;
 
     @media screen and (min-width: 40em) {
       grid-column: 1 / span 3;
@@ -49,6 +51,7 @@
   & > .hero__subheadline {
     color: var(--light-purple);
     grid-column: 1 / span 4;
+    user-select: none;
 
     @media screen and (min-width: 40em) {
       grid-column: 1 / span 3;
@@ -79,6 +82,7 @@
   & > .hero__quick__facts {
     grid-column: 1 / span 4;
     color: var(--light-purple);
+    user-select: none;
   }
 
   & > .hero__links {
@@ -88,6 +92,11 @@
     grid-column: 1 / span 4;
     align-self: start;
     margin: 1rem 0 0.4rem 0;
+
+    @media screen and (min-width: 30em) {
+      width: fit-content;
+      gap: calc(var(--common-gap) * 4);
+    }
 
     & > .hero__link {
       align-items: center;
@@ -110,23 +119,53 @@
         width: var(--icon--size-m);
       }
 
+      @media screen and (min-width: 30em) {
+        flex-grow: 0;
+      }
+
       &.link--strong-true {
         color: var(--accent);
         fill: var(--accent);
-        padding: 0.4rem 0;
+        padding: 0.4rem 1.2rem;
         border: 1px dashed var(--accent);
         flex-grow: 2;
         gap: 0.4rem;
+        user-select: none;
 
         & > svg.icon {
           width: var(--icon--size-s);
         }
+
+        &:hover {
+          background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+          border: 1px solid var(--accent);
+          filter: brightness(1.4);
+        }
+
+        &:active {
+          filter: brightness(1.55);
+          transform: translateY(1px);
+        }
+
+        &:focus {
+          outline: 2px solid var(--white);
+          outline-offset: 2px;
+        }
       }
     }
 
-    .hero__link:active,
     .hero__link:hover {
-      filter: brightness(1.8);
+      filter: brightness(1.4);
+    }
+
+    .hero__link:active {
+      filter: brightness(1.55);
+      transform: translateY(1px);
+    }
+
+    .hero__link:focus {
+      outline: 2px solid var(--tertiary);
+      outline-offset: 1px;
     }
   }
 }

@@ -6,7 +6,7 @@ export default function RoleSection() {
       <h2 className="fs-heading font-display text__shadow">
         Have a role in mind?
       </h2>
-      <p className="fs-body text__shadow  ">
+      <p className="fs-body text__shadow">
         I'm open to fullstack roles. Feel free to talk anytime.
       </p>
 
