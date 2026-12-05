@@ -1,25 +1,19 @@
 import { createHashRouter } from "react-router";
 import Home from "./my_home/home";
 import WIP from "./wip/wip";
+import RootLayout from "../layouts/root_layout/root_layout";
 
 const router = createHashRouter([
-	{
-		path: "/",
-		Component: Home,
-		index: true,
-	},
-	{
-		path: "/certifications",
-		Component: WIP,
-	},
-	{
-		path: "/projects",
-		Component: WIP,
-	},
-	{
-		path: "/wip",
-		Component: WIP,
-	},
+  {
+    Component: RootLayout,
+    children: [
+      {
+        index: true,
+        Component: Home,
+      },
+      { path: "about", Component: WIP },
+    ],
+  },
 ]);
 
 export default router;

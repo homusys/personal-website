@@ -1,4 +1,3 @@
-import Curtains from "../../components/curtains/curtains";
 import MouseGlow from "../../components/mouse_glow/mouse-glow";
 import AppLayout from "../../layouts/app_layout/app_layout";
 import ExperienceSection from "./sections/experience/experience";
@@ -47,7 +46,6 @@ export default function Home() {
 
   return (
     <>
-      <Curtains />
       <MouseGlow />
       <AppLayout>
         <HeroSection
