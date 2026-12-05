@@ -7,6 +7,14 @@ section.others {
   flex-direction: column;
   margin: 2.5rem 0;
 
+  gap: var(--common-gap);
+
+  @media screen and (min-width: 40em) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   & .eyebrows {
     color: var(--tertiary);
   }
@@ -32,6 +40,4 @@ section.others {
     width: fit-content;
     font-weight: 600;
   }
-
-  gap: var(--common-gap);
 }

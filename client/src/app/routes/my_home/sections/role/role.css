@@ -9,11 +9,25 @@ section.role {
   border-top: 1px solid var(--divider);
   border-bottom: 1px solid var(--divider);
 
+  & .role__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--common-gap);
+
+    @media screen and (min-width: 40em) {
+      flex-direction: row;
+    }
+  }
+
   & .email__container {
     display: flex;
     color: var(--accent);
     justify-content: space-between;
     width: fit-content;
+
+    & > .email {
+      user-select: none;
+    }
 
     & > span,
     & > button {
