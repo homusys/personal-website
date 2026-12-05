@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import WorkStatus from "../work_status/work_status";
 import "./navbar.css";
 
@@ -5,9 +6,9 @@ export default function NavBar() {
   return (
     <div className="header__wrapper">
       <header className="header">
-        <a href="/" className="nav__link">
+        <Link to="/" className="nav__link">
           <span className="font-display"> Carl </span>
-        </a>
+        </Link>
         <div className="spacer"></div>
         <nav className="nav">
           <ul className="nav__links fs-small">
