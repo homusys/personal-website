@@ -36,6 +36,10 @@
   & .nav__burger {
     color: var(--white);
     border: 0;
+
+    @media screen and (min-width: 40em) {
+      display: none;
+    }
   }
 }
 
@@ -44,18 +48,34 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-}
-
-.nav__container {
   gap: var(--common-gap);
 }
 
 .nav__link,
-.nav__links {
-  color: var(--text-light);
+.nav__links a {
+  color: var(--white);
   text-decoration: none;
+
+  &:hover,
+  &:active {
+    color: var(--tertiary);
+  }
+
+  &.strong {
+    color: var(--accent);
+
+    &:hover,
+    &:active {
+      color: var(--secondary);
+    }
+  }
 }
 
 .nav__links {
   display: none;
+  font-weight: 600;
+
+  @media screen and (min-width: 40em) {
+    display: flex;
+  }
 }

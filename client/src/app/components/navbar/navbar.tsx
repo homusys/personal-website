@@ -10,29 +10,16 @@ export default function NavBar() {
         </a>
         <div className="spacer"></div>
         <nav className="nav">
-          <ul className="nav__links">
+          <ul className="nav__links fs-small">
             <li>
-              <a href=""> About </a>
+              <a href=""> Experience </a>
             </li>
 
             <li>
-              <a href=""> Skills </a>
-            </li>
-
-            <li>
-              <a href=""> Work Experience </a>
-            </li>
-
-            <li>
-              <a href=""> </a>
-            </li>
-
-            <li>
-              <a href=""> Others </a>
-            </li>
-
-            <li>
-              <a href=""> Contact </a>
+              <a href="" className="strong">
+                {" "}
+                Message me{" "}
+              </a>
             </li>
           </ul>
 
