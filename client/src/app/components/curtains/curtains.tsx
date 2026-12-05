@@ -1,37 +1,15 @@
-import { useRef, useEffect, useState } from "react";
+import { useState, type CSSProperties } from "react";
 import "./curtains.css";
 
 export default function Curtains() {
-  const [cellCount, setCellCount] = useState(0);
-  const curtainsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let cellSize = 100;
-    const curtains = curtainsRef.current;
-
-    if (!curtains) {
-      return;
-    }
-
-    const width = curtains.clientWidth;
-    const height = curtains.clientHeight;
-
-    if (width < 700) {
-      cellSize = 60;
-    }
-
-    let cols = Math.floor(width / cellSize);
-    let rows = Math.floor(height / cellSize);
-
-    curtains.style.setProperty("--cols", cols.toString());
-    curtains.style.setProperty("--rows", rows.toString());
-
-    setCellCount(cols * rows);
-  }, []);
+  const [{ cols, rows }] = useState(getGrid);
 
   return (
-    <div ref={curtainsRef} id="curtains">
-      {Array.from({ length: cellCount }, (_, index) => (
+    <div
+      id="curtains"
+      style={{ "--cols": cols, "--rows": rows } as CSSProperties}
+    >
+      {Array.from({ length: cols * rows }, (_, index) => (
         <div
           key={index}
           className="curtain__cell hidden"
@@ -40,4 +18,15 @@ export default function Curtains() {
       )).reverse()}
     </div>
   );
+}
+
+function getGrid() {
+  const width = document.documentElement.clientWidth;
+  const height = document.documentElement.clientHeight;
+  const cellSize = width < 700 ? 60 : 100;
+
+  return {
+    cols: Math.floor(width / cellSize),
+    rows: Math.floor(height / cellSize),
+  };
 }
