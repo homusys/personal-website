@@ -39,6 +39,10 @@
     padding: 12px 24px 12px 24px;
     color: #9a9aa6;
 
+    & > .copyright {
+      user-select: none;
+    }
+
     & > .back__to__top {
       background-color: transparent;
       border: 0;
@@ -47,10 +51,22 @@
       flex-direction: row;
       align-items: center;
       padding: 0;
+      cursor: pointer;
+      user-select: none;
+      border-radius: var(--common-border-radius);
 
       &:hover,
       &:active {
         color: var(--accent);
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+
+      &:focus {
+        outline: 2px solid var(--tertiary);
+        outline-offset: 2px;
       }
     }
   }
