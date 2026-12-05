@@ -103,6 +103,7 @@ section.role {
 
     & > a {
       border-radius: var(--common-border-radius);
+      color: var(--secondary);
 
       &:hover {
         filter: brightness(1.4);
