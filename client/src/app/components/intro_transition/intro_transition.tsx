@@ -31,6 +31,7 @@ type IntroTransitionProps = {
 
 export default function IntroTransition({ onDone }: IntroTransitionProps) {
   const [{ cols, rows }] = useState(getGrid);
+  const [ready, setReady] = useState(false);
   const wordRef = useRef<HTMLDivElement>(null);
 
   const total = getDelay(cols, rows, 0) + CELL_MS;
@@ -45,6 +46,21 @@ export default function IntroTransition({ onDone }: IntroTransitionProps) {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    const fontsOrTimeout = Promise.race([document.fonts.ready, wait(1000)]);
+    fontsOrTimeout.then(() =>
+      requestAnimationFrame(() => {
+        if (!cancelled) setReady(true);
+      }),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+
     let anim: Animation | undefined;
 
     // Moves the centred name onto the navbar logo, then ends the intro.
@@ -91,7 +107,7 @@ export default function IntroTransition({ onDone }: IntroTransitionProps) {
       clearTimeout(capTimer);
       anim?.cancel();
     };
-  }, [total]);
+  }, [ready, total]);
 
   useLayoutEffect(() => {
     const logo = document.getElementById("navLogo");
@@ -112,6 +128,7 @@ export default function IntroTransition({ onDone }: IntroTransitionProps) {
           "--cell-ms": `${CELL_MS}ms`,
         } as CSSProperties
       }
+      className={ready ? "playing" : undefined}
     >
       {Array.from({ length: cols * rows }, (_, index) => (
         <div
@@ -156,4 +173,8 @@ function getDelay(colCount: number, rowCount: number, index: number) {
 
   const delay = START_MS + Math.hypot(col - cx, row - cy) * STEP_MS;
   return delay;
+}
+
+function wait(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }

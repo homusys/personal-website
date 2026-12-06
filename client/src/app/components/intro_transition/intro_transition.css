@@ -39,6 +39,16 @@
       animation: drop 400ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
     }
   }
+
+  & .cell,
+  & .word > span {
+    animation-play-state: paused;
+  }
+
+  &.playing .cell,
+  &.playing .word > span {
+    animation-play-state: running;
+  }
 }
 
 @keyframes cellOut {
