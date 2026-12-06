@@ -1,34 +1,15 @@
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import BlocksShuffle3Icon from "@iconify-react/svg-spinners/blocks-shuffle-3";
 
-import experienceData from "@api/experience.json";
+import api, { type Experience } from "@api/api";
 import "./experience.css";
 
 type FilterType = "work" | "academic";
 
-type Experience = {
-  title: string;
-  organization: string;
-  type: string;
-  location: string;
-  start_date: string;
-  end_date: string;
-  accomplishments: string[];
-  project_links: {
-    label: string;
-    url: string;
-  }[];
-  image_links: {
-    caption: string;
-    url: string;
-  }[];
-  technologies: string[];
-};
-
 export default function ExperienceSection() {
   const [filter, setFilter] = useState<FilterType>("work");
 
-  const experienceNode = experienceData
+  const experienceNode = api.experience
     .sort((a: Experience, b: Experience) => {
       const aStartYear = Number(a.start_date.substring(0, 4));
       const aStartDay = Number(a.start_date.substring(5));
