@@ -1,0 +1,56 @@
+#introTransition {
+  --rows: 10;
+  --cols: 10;
+  --cell-ms: 420ms; /* default. don't change. can be overridden from the tsx file */
+
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  height: 100dvh;
+  z-index: 999;
+
+  & .cell {
+    animation: cellOut var(--cell-ms) cubic-bezier(0.5, 0, 0.3, 1) forwards;
+    width: calc(100% + 1px);
+    height: calc(100% + 1px);
+    background-color: var(--primary);
+  }
+
+  & .word {
+    display: flex;
+
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: fit-content;
+    height: fit-content;
+
+    z-index: 1;
+
+    text-shadow:
+      0 0 0.2em var(--primary),
+      0 0 0.4em var(--primary);
+
+    & > span {
+      animation: drop 400ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    }
+  }
+}
+
+@keyframes cellOut {
+  to {
+    transform: scale(0) rotate(45deg);
+    border-radius: 50%;
+  }
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}

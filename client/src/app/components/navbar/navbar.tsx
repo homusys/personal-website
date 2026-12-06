@@ -7,7 +7,9 @@ export default function NavBar() {
     <div className="header__wrapper">
       <header className="header">
         <Link to="/" className="nav__link">
-          <span className="font-display"> Carl </span>
+          <span id="navLogo" className="font-display fs-heading">
+            Carl
+          </span>
         </Link>
         <div className="spacer"></div>
         <nav className="nav">

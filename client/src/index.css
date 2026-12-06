@@ -68,7 +68,9 @@
 }
 
 html {
+  scrollbar-width: thin;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
