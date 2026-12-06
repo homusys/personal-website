@@ -5,10 +5,14 @@ import { useState } from "react";
 
 export default function RootLayout() {
   const [showIntro, setShowIntro] = useState(() => {
+    const INTRO_TTL_MS = 20 * 60 * 1000;
+
     try {
-      const seen = sessionStorage.getItem("intro-seen") !== null;
+      const seenAt = Number(sessionStorage.getItem("intro-seen"));
+      const recent = Date.now() - seenAt < INTRO_TTL_MS;
+
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      return !seen && !reduced;
+      return !recent && !reduced;
     } catch {
       return false;
     }
@@ -23,7 +27,7 @@ export default function RootLayout() {
    */
   function finishIntro() {
     try {
-      sessionStorage.setItem("intro-seen", "1");
+      sessionStorage.setItem("intro-seen", String(Date.now()));
     } catch {
       // Replay on next load since the user has not seen it yet.
     }
