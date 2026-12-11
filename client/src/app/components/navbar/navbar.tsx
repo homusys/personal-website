@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import WorkStatus from "../work_status/work_status";
+import WorkStatus from "@/app/components/work_status/work_status";
 import "./navbar.css";
 
 export default function NavBar() {

@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
 
-import IntroTransition from "../../components/intro_transition/intro_transition";
+import IntroTransition from "@/app/components/intro_transition/intro_transition";
 import { useState } from "react";
 
 export default function RootLayout() {

@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 
 import "./app_layout.css";
-import NavBar from "../../components/navbar/navbar";
+import NavBar from "@/app/components/navbar/navbar";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   function scrollToTop() {

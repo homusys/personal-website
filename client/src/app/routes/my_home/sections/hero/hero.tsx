@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import profileImg from "../../../../../assets/profile.png";
+import profileImg from "@/assets/profile.png";
 import "./hero.css";
 
 type HeroLinkProps = {

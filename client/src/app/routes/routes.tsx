@@ -1,7 +1,7 @@
 import { createHashRouter } from "react-router";
 import Home from "./my_home/home";
 import WIP from "./wip/wip";
-import RootLayout from "../layouts/root_layout/root_layout";
+import RootLayout from "@/app/layouts/root_layout/root_layout";
 
 const router = createHashRouter([
   {
