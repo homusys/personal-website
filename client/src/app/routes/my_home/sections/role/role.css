@@ -9,18 +9,14 @@ section.role {
   border-top: 1px solid var(--divider);
   border-bottom: 1px solid var(--divider);
 
-  & * {
-    user-select: none;
+  & .signature {
+    color: var(--light-purple);
   }
 
   & .role__actions {
     display: flex;
-    flex-direction: column;
-    gap: var(--common-gap);
 
-    @media screen and (min-width: 40em) {
-      flex-direction: row;
-    }
+    gap: var(--common-gap);
   }
 
   & .links__container {
@@ -28,29 +24,6 @@ section.role {
     flex-direction: row;
     gap: var(--common-gap);
     align-items: center;
-
-    & > button {
-      background-color: rgba(110, 75, 168, 0.2);
-      border: 1px solid var(--secondary);
-      border-radius: var(--common-border-radius);
-      padding: 0.4rem 0.8rem;
-      color: var(--white);
-      cursor: pointer;
-
-      &:hover {
-        filter: brightness(1.4);
-      }
-
-      &:active {
-        filter: brightness(1.55);
-        transform: translateY(1px);
-      }
-
-      &:focus {
-        outline: 2px solid var(--tertiary);
-        outline-offset: 2px;
-      }
-    }
 
     & > a {
       border-radius: var(--common-border-radius);

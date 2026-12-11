@@ -23,6 +23,14 @@ export default function Home() {
   const OTHER_EYEBROW = "The Other Stuff";
   const OTHER_HEADING = "Want to know me a bit more?";
 
+  const ROLE_EYEBROW = "Thanks for scrolling";
+  const ROLE_HEADING = "Have a role in mind?";
+
+  const ROLE_BODY_MAIN =
+    "I'd like to hear about it. I'm currently a full-time [role] at [company], so I'm taking on part-time and project-based roles. I can give 10-15 hours a week, mostly evenings and weekends (UTC+8). Feel free to reach out on my Linkedin or via email.";
+  const ROLE_BODY_ALTR =
+    "I'd like to hear about it. I'm looking for a full-time full-stack role with a backend and database focus, and I'm available to start right away. Feel free to reach out on my Linkedin or via email.";
+
   /**
    * Calculate my current age. If either monthCompare or dayCompare are are false
    * (by having a negative value), then I still havent had my birthday for that
@@ -61,7 +69,11 @@ export default function Home() {
         />
         <ExperienceSection />
         <OtherSection eyebrow={OTHER_EYEBROW} heading={OTHER_HEADING} />
-        <RoleSection />
+        <RoleSection
+          eyebrow={ROLE_EYEBROW}
+          heading={ROLE_HEADING}
+          body={ROLE_BODY_MAIN}
+        />
       </AppLayout>
     </>
   );
