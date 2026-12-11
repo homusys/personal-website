@@ -1,0 +1,55 @@
+.copy__email {
+  background-color: transparent;
+  border: 2px dashed var(--accent);
+  border-radius: var(--common-border-radius);
+  color: var(--accent);
+  padding: 0.4rem;
+
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+
+  gap: var(--common-gap);
+
+  &:hover {
+    border: 2px solid var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+    filter: brightness(1.4);
+  }
+
+  &:active {
+    filter: brightness(1.55);
+    transform: translateY(1px);
+  }
+
+  &:focus {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+  }
+
+  & .copy__label {
+    display: inline-grid;
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  & .alternate {
+    display: none;
+
+    @media screen and (min-width: 40em) {
+      display: block;
+    }
+  }
+
+  & .main__text {
+    @media screen and (min-width: 40em) {
+      display: none;
+    }
+  }
+
+  & .hidden {
+    visibility: hidden;
+  }
+}

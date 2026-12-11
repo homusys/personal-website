@@ -23,55 +23,6 @@ section.role {
     }
   }
 
-  & .email__container {
-    display: flex;
-    color: var(--accent);
-    justify-content: space-between;
-    width: fit-content;
-
-    & > span,
-    & > button {
-      background-color: transparent;
-      border: 1px dashed var(--accent);
-      border-radius: var(--common-border-radius);
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-    }
-
-    & > .email {
-      border-right: 0;
-      border-top-right-radius: 0;
-      border-bottom-right-radius: 0;
-      font-weight: 600;
-      gap: 0.4rem;
-      padding: 0.4rem 0.4rem 0.4rem 0.4rem;
-    }
-
-    & > .email__copy {
-      padding: 0.4rem 0.4rem 0.4rem 0.4rem;
-      border-top-left-radius: 0;
-      border-bottom-left-radius: 0;
-      color: var(--accent);
-
-      &:hover {
-        background-color: color-mix(in srgb, var(--tertiary) 12%, transparent);
-        border: 1px solid var(--tertiary);
-        filter: brightness(1.4);
-      }
-
-      &:active {
-        filter: brightness(1.55);
-        transform: translateY(1px);
-      }
-
-      &:focus {
-        outline: 2px solid var(--tertiary);
-        outline-offset: 1px;
-      }
-    }
-  }
-
   & .links__container {
     display: flex;
     flex-direction: row;

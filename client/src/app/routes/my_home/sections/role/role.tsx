@@ -1,3 +1,5 @@
+import CopyEmail from "@/app/components/copy_email/copy_email";
+
 import "./role.css";
 
 export default function RoleSection() {
@@ -12,17 +14,7 @@ export default function RoleSection() {
 
       <div className="role__actions">
         <div className="email__container">
-          <span className="email fs-body text__shadow">
-            <svg className="icon icon--size-s icon__shadow">
-              <use href="icons.svg#email" />
-            </svg>
-            arzadoncarl (at) gmail (dot) com
-          </span>
-          <button className="email__copy">
-            <svg className="icon icon--size-s icon__shadow">
-              <use href="icons.svg#copy" />
-            </svg>
-          </button>
+          <CopyEmail />
         </div>
         <div className="links__container">
           <button className="send__message fs-body box__shadow">
