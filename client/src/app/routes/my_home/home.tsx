@@ -20,6 +20,9 @@ export default function Home() {
     "Open to part-time & remote roles",
   ];
 
+  const OTHER_EYEBROW = "The Other Stuff";
+  const OTHER_HEADING = "Want to know me a bit more?";
+
   /**
    * Calculate my current age. If either monthCompare or dayCompare are are false
    * (by having a negative value), then I still havent had my birthday for that
@@ -57,7 +60,7 @@ export default function Home() {
           heroQuickFacts={QUICK_FACTS}
         />
         <ExperienceSection />
-        <OtherSection />
+        <OtherSection eyebrow={OTHER_EYEBROW} heading={OTHER_HEADING} />
         <RoleSection />
       </AppLayout>
     </>

@@ -1,11 +1,19 @@
+import Eyebrow from "@/app/components/eyebrow/eyebrow";
+import Heading from "@/app/components/heading/heading";
+
 import "./others.css";
 
-export default function OtherSection() {
+type OtherSectionProps = {
+  eyebrow: string;
+  heading: string;
+};
+
+export default function OtherSection({ eyebrow, heading }: OtherSectionProps) {
   return (
     <section className="others box__shadow">
       <hgroup>
-        <span className="eyebrows font-mono fs-small">THE OTHER STUFF</span>
-        <h2 className="fs-heading font-display">Want to know me a bit more?</h2>
+        <Eyebrow text={eyebrow} />
+        <Heading text={heading} />
         <p className="fs-body">
           Where I'm from, what I tinker with after hours, and what I'm into
           lately.
