@@ -4,11 +4,11 @@
   background: radial-gradient(
     circle at var(--mouse-x) var(--mouse-y),
     #bf3f6c,
-    transparent 175px
+    transparent 125px
   );
   filter: blur(75px);
   mix-blend-mode: screen;
-  opacity: 0.8;
+  opacity: 0.4;
 
   position: fixed;
   inset: 0;
