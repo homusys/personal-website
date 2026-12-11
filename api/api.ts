@@ -37,7 +37,12 @@ export type Project = {
   technologies: string[];
 };
 
+export type Contact = {
+  email_username: string; // the part before the @
+};
+
 export type Api = {
+  contact: Contact;
   experience: Experience[];
   projects: Project[];
 };
