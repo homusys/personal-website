@@ -87,7 +87,7 @@ export default function HeroSection({
         <img
           id="profilePic"
           src={profileImg}
-          alt="Profile photo taken from Github"
+          alt="Photo of a sapling art taken from GitHub"
         />
       </div>
       <div className="hero__fullname">
