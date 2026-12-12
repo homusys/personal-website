@@ -6,33 +6,38 @@ import "./experience.css";
 
 type FilterType = "work" | "academic";
 
+// Copy the array since sort mutates the original array
+const sortedExperience = [...api.experience]
+  .sort((a: Experience, b: Experience) => {
+    const aStartYear = Number(a.start_date.substring(0, 4));
+    const aStartDay = Number(a.start_date.substring(5));
+
+    const bStartYear = Number(b.start_date.substring(0, 4));
+    const bStartDay = Number(b.start_date.substring(5));
+
+    let result = 0;
+    result = aStartYear - bStartYear;
+
+    if (result === 0) {
+      result = aStartDay - bStartDay;
+    }
+
+    return result;
+  })
+  .reverse();
+
 export default function ExperienceSection() {
   const [filter, setFilter] = useState<FilterType>("work");
 
-  const experienceNode = api.experience
-    .sort((a: Experience, b: Experience) => {
-      const aStartYear = Number(a.start_date.substring(0, 4));
-      const aStartDay = Number(a.start_date.substring(5));
-
-      const bStartYear = Number(b.start_date.substring(0, 4));
-      const bStartDay = Number(b.start_date.substring(5));
-
-      let result = 0;
-      result = aStartYear - bStartYear;
-
-      if (result === 0) {
-        result = aStartDay - bStartDay;
-      }
-
-      return result;
-    })
-    .reverse()
-    .map((data: Experience, index: number) => {
+  const experienceNode = sortedExperience.map(
+    (data: Experience, _index: number) => {
       if (filter !== data.type) {
         return null;
       }
-      return <ExperienceItem key={index} data={data} />;
-    });
+
+      return <ExperienceItem key={data.title + data.start_date} data={data} />;
+    },
+  );
 
   return (
     <section className="experience">
