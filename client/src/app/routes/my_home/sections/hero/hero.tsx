@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import profileImg from "@/assets/profile.png";
 import CopyEmail from "@/app/components/copy_email/copy_email";
 import { getCurrentAge } from "@/app/utils/get_current_age";
+import { getEmail } from "@/app/utils/get_email";
 
 import "./hero.css";
 
@@ -123,7 +124,7 @@ export default function HeroSection({
         <HeroLink
           ariaLabel="Email"
           text=""
-          href="mailto:arzadoncarl@gmail.com"
+          href={`mailto:${getEmail()}`}
           iconRef="icons.svg#email"
           emphasize={false}
         />
