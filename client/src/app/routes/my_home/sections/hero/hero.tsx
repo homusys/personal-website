@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import profileImg from "@/assets/profile.png";
 import CopyEmail from "@/app/components/copy_email/copy_email";
@@ -60,13 +60,16 @@ export default function HeroSection({
   heroQuickFacts,
 }: HeroSectionProps) {
   const [isRunning, setIsRunning] = useState(true);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   function handleAnimationEnd(event: React.AnimationEvent<HTMLHeadingElement>) {
     if (event.target !== event.currentTarget.lastElementChild) {
       return;
     }
     setIsRunning(false);
-    setTimeout(() => setIsRunning(true), 4000);
+    timerRef.current = setTimeout(() => setIsRunning(true), 4000);
   }
 
   const heroAnimatedMainText = heroFullname.split("").map((value, index) => {
