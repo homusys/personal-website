@@ -306,6 +306,7 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
       className="story"
       onClose={() => {
         setCurrentImageIndex(0);
+        setProgress(0);
         onClose();
       }}
     >
