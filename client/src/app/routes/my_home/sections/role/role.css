@@ -38,7 +38,7 @@ section.role {
         transform: translateY(1px);
       }
 
-      &:focus {
+      &:focus-visible {
         outline: 2px solid var(--tertiary);
         outline-offset: 1px;
       }

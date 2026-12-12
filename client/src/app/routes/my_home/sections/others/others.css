@@ -57,7 +57,7 @@ section.others {
       transform: translateY(1px);
     }
 
-    &:focus {
+    &:focus-visible {
       outline: 2px solid var(--white);
       outline-offset: 2px;
     }
