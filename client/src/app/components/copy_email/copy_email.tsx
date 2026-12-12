@@ -39,7 +39,7 @@ export default function CopyEmail() {
         {!active && <use href="icons.svg#check" />}
       </svg>
 
-      <span className="copy__label">
+      <span aria-live="polite" className="copy__label">
         <span className={active ? "main__text" : "main__text hidden"}>
           Copy email
         </span>
