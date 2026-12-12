@@ -187,8 +187,10 @@
   display: flex;
 }
 
-.animation-tippy_toes.running > span:not(:hover) {
-  animation: tiptoe 300ms ease;
+@media (prefers-reduced-motion: no-preference) {
+  .animation-tippy_toes.running > span:not(:hover) {
+    animation: tiptoe 300ms ease;
+  }
 }
 
 #profilePic {
