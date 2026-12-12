@@ -77,6 +77,17 @@
   & > .hero__quick__facts {
     grid-column: 1 / span 4;
     color: var(--light-purple);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+
+    & > li:not(:last-child)::after {
+      content: "•";
+      content: "•" / "";
+      margin-inline: 0.5em;
+    }
   }
 
   & .hero__links {

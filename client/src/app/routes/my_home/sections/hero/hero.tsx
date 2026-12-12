@@ -135,13 +135,11 @@ export default function HeroSection({
           emphasize={false}
         />
       </div>
-      <div className="hero__quick__facts text__shadow fs-meta">
+      <ul className="hero__quick__facts text__shadow fs-meta">
         {heroQuickFacts.map((fact, index) => (
-          <span key={`fact_${index}`}>
-            {fact} {index < heroQuickFacts.length - 1 ? " • " : ""}
-          </span>
+          <li key={`fact_${index}`}>{fact}</li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
