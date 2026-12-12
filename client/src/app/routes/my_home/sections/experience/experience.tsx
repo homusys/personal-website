@@ -324,8 +324,8 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
 
       <div className="main">
         <div className="controls">
-          <button aria-label="previous-image" onClick={previousImage}></button>
-          <button aria-label="nex-image" onClick={nextImage}></button>
+          <button aria-label="Previous image" onClick={previousImage}></button>
+          <button aria-label="Next image" onClick={nextImage}></button>
         </div>
         <figure>
           <img
