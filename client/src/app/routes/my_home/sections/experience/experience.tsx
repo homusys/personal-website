@@ -275,22 +275,25 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
     setImageLoading(true);
   }, [currentImageIndex]);
 
+  function goTo(index: number) {
+    setCurrentImageIndex(index);
+    setProgress(0);
+  }
+
   function previousImage() {
     if (currentImageIndex <= 0) {
       return;
     }
-
-    setCurrentImageIndex((c) => --c);
-    setProgress(0);
+    let c = currentImageIndex;
+    goTo(--c);
   }
 
   function nextImage() {
     if (currentImageIndex >= images.length - 1) {
       return;
     }
-
-    setCurrentImageIndex((c) => ++c);
-    setProgress(0);
+    let c = currentImageIndex;
+    goTo(++c);
   }
 
   return (
@@ -306,7 +309,7 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
         {images.map((_, index) => (
           <button
             key={index}
-            onClick={() => setCurrentImageIndex(index)}
+            onClick={() => goTo(index)}
             className="duration"
             style={
               {
