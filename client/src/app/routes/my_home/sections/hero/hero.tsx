@@ -11,11 +11,19 @@ type HeroLinkProps = {
   href: string;
   iconRef: string;
   emphasize: boolean;
+  ariaLabel?: string;
 };
 
-function HeroLink({ text, href, iconRef, emphasize }: HeroLinkProps) {
+function HeroLink({
+  text,
+  href,
+  iconRef,
+  emphasize,
+  ariaLabel,
+}: HeroLinkProps) {
   return (
     <a
+      aria-label={ariaLabel}
       href={href}
       className={
         emphasize ? "hero__link link--strong-true text__shadow" : "hero__link "
@@ -23,7 +31,7 @@ function HeroLink({ text, href, iconRef, emphasize }: HeroLinkProps) {
       target="_blank"
     >
       {text && <span>{text}</span>}
-      <svg className="icon icon--size-l icon__shadow">
+      <svg className="icon icon--size-l icon__shadow" aria-hidden="true">
         <use href={iconRef} />
       </svg>
     </a>
@@ -95,18 +103,21 @@ export default function HeroSection({
       <div className="hero__links">
         <CopyEmail />
         <HeroLink
+          ariaLabel="Github"
           text=""
           href="https://github.com/homusys"
           iconRef="icons.svg#github"
           emphasize={false}
         />
         <HeroLink
+          ariaLabel="Linkedin"
           text=""
           href="https://www.linkedin.com/in/arzadoncarl/"
           iconRef="icons.svg#linkedin"
           emphasize={false}
         />
         <HeroLink
+          ariaLabel="Email"
           text=""
           href="mailto:arzadoncarl@gmail.com"
           iconRef="icons.svg#email"
