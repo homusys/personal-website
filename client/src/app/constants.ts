@@ -20,5 +20,6 @@ export const ROLE_HEADING = "Have a role in mind?";
 
 export const ROLE_BODY_MAIN =
   "I'd like to hear about it. I'm currently a full-time [role] at [company], so I'm taking on part-time and project-based roles. I can give 10-15 hours a week, mostly evenings and weekends (UTC+8). Feel free to reach out on my Linkedin or via email.";
+// Unused on purpose: alternate role text to swap in for ROLE_BODY_MAIN once I'm job hunting full-time.
 export const ROLE_BODY_ALTR =
   "I'd like to hear about it. I'm looking for a full-time full-stack role with a backend and database focus, and I'm available to start right away. Feel free to reach out on my Linkedin or via email.";
