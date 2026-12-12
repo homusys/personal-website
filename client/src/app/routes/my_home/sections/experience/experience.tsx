@@ -102,6 +102,8 @@ function ExperienceItem({ data }: ExperienceItemProps) {
   const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
     year: "numeric",
     month: "long",
+    // "2025-06" parses as UTC, so format in UTC too or western visitors see May
+    timeZone: "UTC",
   };
 
   const [storyVisible, setStoryVisible] = useState(false);
