@@ -71,6 +71,7 @@ export default function HeroSection({
   const heroAnimatedMainText = heroFullname.split("").map((value, index) => {
     return (
       <span
+        aria-hidden="true"
         key={index}
         className="tippy__toes__lite"
         style={{ animationDelay: `${index * 180}ms` }}
@@ -87,6 +88,7 @@ export default function HeroSection({
       </div>
       <div className="hero__fullname">
         <h1
+          aria-label={heroFullname}
           className={`font-display animation-tippy_toes text__shadow ${isRunning ? "running" : ""}`}
           onAnimationEnd={handleAnimationEnd}
         >
