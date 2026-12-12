@@ -3,6 +3,6 @@ type HeadingProps = {
   text: string;
 };
 
-export default function Heading({ className, text }: HeadingProps) {
+export default function Heading({ className = "", text }: HeadingProps) {
   return <h2 className={`fs-heading font-display ${className}`}>{text}</h2>;
 }
