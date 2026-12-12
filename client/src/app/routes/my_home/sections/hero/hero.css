@@ -8,7 +8,6 @@
     display: flex;
     flex-direction: column;
     grid-column: 1 / span 4;
-    user-select: none;
 
     @media screen and (min-width: 40em) {
       grid-column: 4 / span 1;
@@ -40,7 +39,6 @@
     font-weight: 600;
     grid-column: 1 / span 4;
     margin-top: var(--common-gap);
-    user-select: none;
 
     @media screen and (min-width: 40em) {
       grid-column: 1 / span 3;
@@ -51,7 +49,6 @@
   & > .hero__subheadline {
     color: var(--light-purple);
     grid-column: 1 / span 4;
-    user-select: none;
 
     @media screen and (min-width: 40em) {
       grid-column: 1 / span 3;
@@ -64,7 +61,6 @@
     flex-direction: row;
     text-align: left;
     grid-column: 1 / span 4;
-    user-select: none;
     margin-top: var(--common-gap);
     opacity: 0.9;
   }
@@ -74,7 +70,6 @@
     flex-direction: row;
     text-align: left;
     grid-column: 1 / span 4;
-    user-select: none;
     margin-top: var(--common-gap);
     opacity: 0.9;
   }
@@ -82,7 +77,6 @@
   & > .hero__quick__facts {
     grid-column: 1 / span 4;
     color: var(--light-purple);
-    user-select: none;
   }
 
   & .hero__links {
@@ -130,7 +124,6 @@
         border: 1px dashed var(--accent);
         flex-grow: 2;
         gap: 0.4rem;
-        user-select: none;
 
         & > svg.icon {
           width: var(--icon--size-s);

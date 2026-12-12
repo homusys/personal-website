@@ -9,10 +9,6 @@ section.others {
 
   gap: var(--common-gap);
 
-  & * {
-    user-select: none;
-  }
-
   @media screen and (min-width: 40em) {
     flex-direction: row;
     align-items: center;
