@@ -65,6 +65,7 @@ function ExperienceFilterButtonGroup({
         data-index={0}
         className={`${filterState === "work" ? "active" : ""} fs-small`}
         onClick={onClickHandle}
+        aria-pressed={filterState === "work"}
       >
         Work
       </button>
@@ -72,6 +73,7 @@ function ExperienceFilterButtonGroup({
         data-index={1}
         className={`${filterState === "academic" ? "active" : ""} fs-small`}
         onClick={onClickHandle}
+        aria-pressed={filterState === "academic"}
       >
         Academic
       </button>
