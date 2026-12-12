@@ -85,6 +85,8 @@ export default function HeroSection({
     <section className="hero">
       <div className="hero__pic">
         <img
+          width={2880}
+          height={2880}
           id="profilePic"
           src={profileImg}
           alt="Photo of a sapling art taken from GitHub"
