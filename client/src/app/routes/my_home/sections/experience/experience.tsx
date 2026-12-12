@@ -226,7 +226,10 @@ type StoryProps = {
 function Story({ ref, images, storyVisible, onClose }: StoryProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [imageLoading, setImageLoading] = useState(false);
+  // Derived instead of set in an effect, so a cached image can't finish
+  // loading before the flag is raised and leave the spinner stuck.
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+  const imageLoading = loadedUrl !== images[currentImageIndex].url;
 
   useEffect(() => {
     if (!storyVisible) {
@@ -267,13 +270,6 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
 
     return () => clearInterval(interval);
   }, [currentImageIndex, storyVisible, imageLoading]);
-
-  useEffect(() => {
-    if (!storyVisible) {
-      return;
-    }
-    setImageLoading(true);
-  }, [currentImageIndex]);
 
   function goTo(index: number) {
     // Clicking the current bar would only flicker it, since the timer doesn't restart
@@ -341,7 +337,9 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
             src={images[currentImageIndex].url}
             alt=""
             loading="lazy"
-            onLoad={() => setImageLoading(false)}
+            onLoad={(e) => setLoadedUrl(e.currentTarget.getAttribute("src"))}
+            // A failed image would otherwise pause the story forever
+            onError={(e) => setLoadedUrl(e.currentTarget.getAttribute("src"))}
           />
           <figcaption>{images[currentImageIndex].caption}</figcaption>
 
