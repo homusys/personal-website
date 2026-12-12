@@ -294,6 +294,7 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
 
   function nextImage() {
     if (currentImageIndex >= images.length - 1) {
+      ref.current?.close();
       return;
     }
     let c = currentImageIndex;
