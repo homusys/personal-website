@@ -4,6 +4,33 @@
   },
   "experience": [
     {
+      "title": "Full-stack Developer",
+      "organization": "Fintech Startup (name withheld)",
+      "type": "work",
+      "location": "Muntinlupa, Metro Manila, Philippines",
+      "start_date": "2026-10",
+      "end_date": "",
+      "accomplishments": [
+        "Built the customer enquiry system from scratch with JavaScript/TypeScript, React and SQL, linking the website's contact form to the staff dashboard. It adds virus scanning on every upload, instant email receipts and a full change history, so no request gets lost and harmful files never reach staff.",
+        "Secured customer data with Supabase and PostgreSQL, adding Access Control, two-step login (MFA) and a separate Next.js app for internal tools so customers can never reach them, and each employee sees only what their job needs.",
+        "Designed and built the staff dashboard with React, Next.js and Tailwind CSS, including pages to control who can see what and to update the company's legal terms, so staff handle these tasks themselves without a developer.",
+        "Automated database updates with a CI/CD pipeline in GitHub Actions, adding checks that block risky changes, and delivered work in two-week Agile sprints tracked in Jira."
+      ],
+      "project_links": [],
+      "image_links": [],
+      "technologies": [
+        "HTML",
+        "Tailwind CSS",
+        "React/Next.js",
+        "JavaScript/TypeScript",
+        "Supabase/PostgreSQL",
+        "Jest",
+        "GitHub Actions",
+        "Vercel",
+        "Jira"
+      ]
+    },
+    {
       "title": "Web Developer Intern",
       "organization": "Department of the Interior and Local Government - CAR",
       "type": "work",
