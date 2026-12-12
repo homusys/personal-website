@@ -15,10 +15,6 @@ section.others {
     justify-content: space-between;
   }
 
-  & .eyebrows {
-    color: var(--tertiary);
-  }
-
   & > hgroup {
     display: flex;
     flex-direction: column;

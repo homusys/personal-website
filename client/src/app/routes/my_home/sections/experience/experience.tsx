@@ -63,7 +63,7 @@ function ExperienceFilterButtonGroup({
     <div className="experience__filter__button__group box__shadow">
       <button
         data-index={0}
-        className={`${filterState === "work" ? "active" : ""} text-header fs-small`}
+        className={`${filterState === "work" ? "active" : ""} fs-small`}
         onClick={onClickHandle}
       >
         Work
