@@ -6,11 +6,11 @@
  * @returns the correct computed age
  */
 export function getCurrentAge(): number {
-  const dateOfBirth = new Date(2000, 12, 16);
+  const dateOfBirth = new Date(2000, 11, 16);
   const currentDate = new Date(Date.now());
 
   const monthCompare = currentDate.getMonth() - dateOfBirth.getMonth() >= 0;
-  const dayCompare = currentDate.getDay() - dateOfBirth.getDay() >= 0;
+  const dayCompare = currentDate.getDate() - dateOfBirth.getDate() >= 0;
   const computedAge = currentDate.getFullYear() - dateOfBirth.getFullYear();
 
   let correctAge = computedAge;
