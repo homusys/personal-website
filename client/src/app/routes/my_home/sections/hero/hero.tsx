@@ -112,7 +112,7 @@ export default function HeroSection({
       <div className="hero__links">
         <CopyEmail />
         <HeroLink
-          ariaLabel="Github"
+          ariaLabel="GitHub"
           text=""
           href="https://github.com/homusys"
           iconRef="icons.svg#github"
@@ -120,7 +120,7 @@ export default function HeroSection({
           target="_blank"
         />
         <HeroLink
-          ariaLabel="Linkedin"
+          ariaLabel="LinkedIn"
           text=""
           href="https://www.linkedin.com/in/arzadoncarl/"
           iconRef="icons.svg#linkedin"
