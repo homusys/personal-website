@@ -21,7 +21,7 @@ export default function OtherSection({ eyebrow, heading }: OtherSectionProps) {
       </hgroup>
       <button className="fs-body">
         Get to know me
-        <svg className="icon icon--size-m">
+        <svg className="icon icon--size-m" aria-hidden="true">
           <use href="icons.svg#arrow-right-small" />
         </svg>
       </button>
