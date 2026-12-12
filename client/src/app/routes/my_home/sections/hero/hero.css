@@ -200,7 +200,6 @@
 #profilePic {
   height: auto;
   max-width: clamp(7.5rem, 6rem + 6vw, 10rem); /* 120 -> 160px */
-  min-height: 100%;
   filter: drop-shadow(0px 5px 5px black);
   border-radius: var(--common-border-radius);
 }
