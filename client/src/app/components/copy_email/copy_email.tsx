@@ -4,7 +4,7 @@ import { getEmail } from "@/app/utils/get_email";
 import "./copy_email.css";
 
 export default function CopyEmail() {
-  const domainName = api.contact.email_username;
+  const username = api.contact.email_username;
   const email = getEmail();
 
   const [active, setActive] = useState(true);
@@ -44,7 +44,7 @@ export default function CopyEmail() {
           Copy email
         </span>
         <span className={active ? "alternate" : "alternate hidden"}>
-          {[domainName, "(at)", "gmail", "(dot)", "com"].join(" ")}
+          {[username, "(at)", "gmail", "(dot)", "com"].join(" ")}
         </span>
         <span className={active ? "hidden" : ""}>Copied!</span>
       </span>
