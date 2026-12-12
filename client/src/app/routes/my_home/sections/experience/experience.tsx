@@ -99,8 +99,21 @@ type ExperienceItemProps = {
 };
 
 function ExperienceItem({ data }: ExperienceItemProps) {
+  const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
+    year: "numeric",
+    month: "long",
+  };
+
   const [storyVisible, setStoryVisible] = useState(false);
   const storiesModal = useRef<HTMLDialogElement>(null);
+
+  function getExperienceDate(date: string) {
+    if (!date.toLowerCase()) {
+      return "Current";
+    }
+
+    return new Date(date).toLocaleString("default", DATE_OPTIONS);
+  }
 
   function hasProjectLinks() {
     return data.project_links.length > 0;
@@ -136,14 +149,14 @@ function ExperienceItem({ data }: ExperienceItemProps) {
           <svg className="icon">
             <use href="icons.svg#calendar-1" />
           </svg>
-          {data.start_date}
+          {getExperienceDate(data.start_date)}
         </span>
 
         <span className="icon__span">
           <svg className="icon">
             <use href="icons.svg#calendar-2" />
           </svg>
-          {data.end_date}
+          {getExperienceDate(data.end_date)}
         </span>
       </div>
       <span className="icon__span">
