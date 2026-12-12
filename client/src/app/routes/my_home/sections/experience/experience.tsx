@@ -276,6 +276,10 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
   }, [currentImageIndex]);
 
   function goTo(index: number) {
+    // Clicking the current bar would only flicker it, since the timer doesn't restart
+    if (index === currentImageIndex) {
+      return;
+    }
     setCurrentImageIndex(index);
     setProgress(0);
   }
