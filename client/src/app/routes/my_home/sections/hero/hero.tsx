@@ -2,6 +2,7 @@ import React, { useState } from "react";
 
 import profileImg from "@/assets/profile.png";
 import CopyEmail from "@/app/components/copy_email/copy_email";
+import { GITHUB_URL, LINKEDIN_URL } from "@/app/constants";
 import { getCurrentAge } from "@/app/utils/get_current_age";
 import { getEmail } from "@/app/utils/get_email";
 
@@ -116,7 +117,7 @@ export default function HeroSection({
         <HeroLink
           ariaLabel="GitHub"
           text=""
-          href="https://github.com/homusys"
+          href={GITHUB_URL}
           iconRef="icons.svg#github"
           emphasize={false}
           target="_blank"
@@ -124,7 +125,7 @@ export default function HeroSection({
         <HeroLink
           ariaLabel="LinkedIn"
           text=""
-          href="https://www.linkedin.com/in/arzadoncarl/"
+          href={LINKEDIN_URL}
           iconRef="icons.svg#linkedin"
           emphasize={false}
           target="_blank"

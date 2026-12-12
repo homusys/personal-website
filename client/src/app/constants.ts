@@ -12,6 +12,9 @@ export const QUICK_FACTS = [
   "Open to part-time & remote roles",
 ];
 
+export const GITHUB_URL = "https://github.com/homusys";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/arzadoncarl/";
+
 export const OTHER_EYEBROW = "The Other Stuff";
 export const OTHER_HEADING = "Want to know me a bit more?";
 
