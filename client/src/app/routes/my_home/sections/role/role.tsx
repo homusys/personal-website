@@ -34,13 +34,13 @@ export default function RoleSection({
           <CopyEmail />
         </div>
         <div className="links__container">
-          <a href={GITHUB_URL} target="_blank">
-            <svg className="icon icon--size-m icon__shadow">
+          <a aria-label="GitHub" href={GITHUB_URL} target="_blank">
+            <svg aria-hidden="true" className="icon icon--size-m icon__shadow">
               <use href="icons.svg#github" />
             </svg>
           </a>
-          <a href={LINKEDIN_URL} target="_blank">
-            <svg className="icon icon--size-m icon__shadow">
+          <a aria-label="LinkedIn" href={LINKEDIN_URL} target="_blank">
+            <svg aria-hidden="true" className="icon icon--size-m icon__shadow">
               <use href="icons.svg#linkedin" />
             </svg>
           </a>

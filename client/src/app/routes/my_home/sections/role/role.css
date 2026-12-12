@@ -28,6 +28,7 @@ section.role {
     & > a {
       border-radius: var(--common-border-radius);
       color: var(--secondary);
+      padding: 0.625rem;
 
       &:hover {
         filter: brightness(1.4);
