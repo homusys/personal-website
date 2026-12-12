@@ -238,7 +238,7 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
       const img = new Image();
       img.src = image.url;
     });
-  }, [images]);
+  }, [storyVisible, images]);
 
   // Compute the width percentange of the mini progress bar depending on the time.
   // ( currentTime / totalTime ) * 100 => the width of the mini progress bar.
