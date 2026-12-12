@@ -171,6 +171,36 @@ section.experience {
     backdrop-filter: blur(5px) brightness(0.2);
   }
 
+  /* Sits above the prev/next controls, which cover the whole image */
+  & .close__story {
+    position: absolute;
+    top: 1.4rem;
+    right: 0.6rem;
+    z-index: 20;
+    display: flex;
+    padding: 0.625rem; /* 1.5rem icon + padding = 44px tap target */
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 0;
+    border-radius: var(--common-border-radius);
+    color: var(--white);
+    fill: var(--white);
+    cursor: pointer;
+
+    & > .icon {
+      width: var(--icon--size-m);
+      aspect-ratio: 1/1;
+    }
+
+    &:hover {
+      filter: brightness(1.4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+    }
+  }
+
   & .duration__container {
     display: flex;
     flex-direction: row;

@@ -307,6 +307,17 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
         onClose();
       }}
     >
+      <button
+        type="button"
+        className="close__story"
+        aria-label="Close story"
+        onClick={() => ref.current?.close()}
+      >
+        <svg className="icon" aria-hidden="true">
+          <use href="icons.svg#close" />
+        </svg>
+      </button>
+
       <div className="duration__container">
         {images.map((_, index) => (
           <button
