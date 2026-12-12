@@ -84,7 +84,11 @@ export default function HeroSection({
   return (
     <section className="hero">
       <div className="hero__pic">
-        <img id="profilePic" src={profileImg} alt="My Profile Photo" />
+        <img
+          id="profilePic"
+          src={profileImg}
+          alt="Profile photo taken from Github"
+        />
       </div>
       <div className="hero__fullname">
         <h1
