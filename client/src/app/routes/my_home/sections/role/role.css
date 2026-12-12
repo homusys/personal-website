@@ -15,15 +15,14 @@ section.role {
 
   & .role__actions {
     display: flex;
-
-    gap: calc(var(--common-gap) * 4);
-  }
-
-  & .links__container {
-    display: flex;
     flex-direction: row;
-    gap: calc(var(--common-gap) * 4);
+    justify-content: space-between;
     align-items: center;
+
+    @media screen and (min-width: 22em) {
+      justify-content: flex-start;
+      gap: calc(var(--common-gap) * 4);
+    }
 
     & > a {
       border-radius: var(--common-border-radius);

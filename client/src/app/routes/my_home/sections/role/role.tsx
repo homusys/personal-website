@@ -1,9 +1,9 @@
 import CopyEmail from "@/app/components/copy_email/copy_email";
-
 import Heading from "@/app/components/heading/heading";
 import Eyebrow from "@/app/components/eyebrow/eyebrow";
 import { GITHUB_URL, LINKEDIN_URL } from "@/app/constants";
 import { roleBodyBuilder } from "./role_body";
+
 import "./role.css";
 
 type RoleSectionProps = {
@@ -30,21 +30,18 @@ export default function RoleSection({
         ~CARL
       </span>
       <div className="role__actions">
-        <div className="email__container">
-          <CopyEmail />
-        </div>
-        <div className="links__container">
-          <a aria-label="GitHub" href={GITHUB_URL} target="_blank">
-            <svg aria-hidden="true" className="icon icon--size-m icon__shadow">
-              <use href="icons.svg#github" />
-            </svg>
-          </a>
-          <a aria-label="LinkedIn" href={LINKEDIN_URL} target="_blank">
-            <svg aria-hidden="true" className="icon icon--size-m icon__shadow">
-              <use href="icons.svg#linkedin" />
-            </svg>
-          </a>
-        </div>
+        <CopyEmail />
+
+        <a aria-label="GitHub" href={GITHUB_URL} target="_blank">
+          <svg aria-hidden="true" className="icon icon--size-m icon__shadow">
+            <use href="icons.svg#github" />
+          </svg>
+        </a>
+        <a aria-label="LinkedIn" href={LINKEDIN_URL} target="_blank">
+          <svg aria-hidden="true" className="icon icon--size-m icon__shadow">
+            <use href="icons.svg#linkedin" />
+          </svg>
+        </a>
       </div>
     </section>
   );
