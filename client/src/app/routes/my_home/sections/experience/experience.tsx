@@ -247,13 +247,13 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
       return;
     }
 
-    const TOTAL_DURATION_S = 5000;
+    const TOTAL_DURATION_MS = 5000;
     const startDuration = Date.now();
 
     const interval = setInterval(() => {
       const currentDuration = Date.now() - startDuration;
       const percentage = Math.min(
-        (currentDuration / TOTAL_DURATION_S) * 100,
+        (currentDuration / TOTAL_DURATION_MS) * 100,
         100,
       );
 
