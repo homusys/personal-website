@@ -16,13 +16,13 @@ section.role {
   & .role__actions {
     display: flex;
 
-    gap: var(--common-gap);
+    gap: calc(var(--common-gap) * 4);
   }
 
   & .links__container {
     display: flex;
     flex-direction: row;
-    gap: var(--common-gap);
+    gap: calc(var(--common-gap) * 4);
     align-items: center;
 
     & > a {
