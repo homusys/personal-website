@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 
 import profileImg from "@/assets/profile.png";
-import "./hero.css";
 import CopyEmail from "@/app/components/copy_email/copy_email";
+import { getCurrentAge } from "@/app/utils/get_current_age";
+
+import "./hero.css";
 
 type HeroLinkProps = {
   text: string;
@@ -86,7 +88,9 @@ export default function HeroSection({
       <div className="hero__subheadline text__shadow fs-small">
         {heroSubHeadline}
       </div>
-      <div className="hero__bio text__shadow fs-body">{heroBio}</div>
+      <div className="hero__bio text__shadow fs-body">
+        {heroBio.replace("[currentAge]", String(getCurrentAge()))}
+      </div>
       <div className="hero__intro text__shadow fs-body">{heroIntroduction}</div>
       <div className="hero__links">
         <CopyEmail />

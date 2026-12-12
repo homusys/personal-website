@@ -1,10 +1,8 @@
-import { getCurrentAge } from "@/app/utils/get_current_age";
-
 export const FULLNAME = "Carl Arzadon";
 export const HEADLINE =
   "Full-stack engineer with a strong focus on backend and database development";
 export const SUB_HEADLINE = "with hands-on embedded programming experience";
-export const BIO = `${getCurrentAge()} y/o computer engineering graduate from the Philippines.`;
+export const BIO = `[currentAge] y/o computer engineering graduate from the Philippines.`;
 export const INTRO =
   "I have a strong interest in both software and hardware and enjoy \
   integrating both into one system.";
