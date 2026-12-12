@@ -6,7 +6,7 @@ export default function WorkStatus() {
       <svg className="icon icon--size-xs">
         <use href="icons.svg#circle-bold" />
       </svg>
-      <span className="font-mono">Open To Work</span>
+      <span className="font-mono">Open to part-time</span>
     </div>
   );
 }
