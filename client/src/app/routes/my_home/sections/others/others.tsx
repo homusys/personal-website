@@ -20,7 +20,7 @@ export default function OtherSection({ eyebrow, heading }: OtherSectionProps) {
           lately.
         </p>
       </hgroup>
-      <NavigationButton label="Get to know me" />
+      <NavigationButton label="Get to know me" to="/about" />
     </section>
   );
 }

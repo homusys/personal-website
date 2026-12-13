@@ -9,10 +9,11 @@
 
   font-weight: 600;
 
-  display: flex;
+  display: inline-flex;
   align-items: center;
-
   gap: 0.1rem;
+
+  text-decoration: none;
 
   &:hover {
     border: 2px solid var(--accent);
