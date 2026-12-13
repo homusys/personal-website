@@ -1,5 +1,6 @@
 import Eyebrow from "@/app/components/eyebrow/eyebrow";
 import Heading from "@/app/components/heading/heading";
+import NavigationButton from "@/app/components/navigation_button/navigation_button";
 
 import "./others.css";
 
@@ -19,12 +20,7 @@ export default function OtherSection({ eyebrow, heading }: OtherSectionProps) {
           lately.
         </p>
       </hgroup>
-      <button className="fs-body">
-        Get to know me
-        <svg className="icon icon--size-m" aria-hidden="true">
-          <use href="icons.svg#arrow-right-small" />
-        </svg>
-      </button>
+      <NavigationButton label="Get to know me" />
     </section>
   );
 }

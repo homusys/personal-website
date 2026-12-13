@@ -1,0 +1,39 @@
+.navigation__button {
+  background-color: transparent;
+  border: 2px dashed var(--accent);
+  border-radius: var(--common-border-radius);
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0.4rem;
+  padding-left: 0.8rem;
+
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+
+  gap: 0.1rem;
+
+  &:hover {
+    border: 2px solid var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+    filter: brightness(1.4);
+  }
+
+  &:active {
+    filter: brightness(1.55);
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+  }
+
+  & .label {
+    display: inline-grid;
+    & > * {
+      grid-area: 1 / 1;
+    }
+  }
+}
