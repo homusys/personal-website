@@ -45,7 +45,7 @@
     color: var(--white);
     font-weight: 600;
     grid-column: 1 / span 4;
-    margin-top: var(--common-gap);
+    margin-top: 0.75rem;
 
     @media screen and (min-width: 40em) {
       grid-column: 1 / span 3;
@@ -55,7 +55,8 @@
 
   & > .hero__subheadline {
     grid-column: 1 / span 4;
-    margin-top: var(--common-gap);
+    /* Tighter than name → headline, so the two lines read as one group */
+    margin-top: 0.25rem;
     opacity: 0.9;
 
     @media screen and (min-width: 40em) {
