@@ -64,6 +64,78 @@ dialog.drawer {
     & .contents {
       display: flex;
       flex-direction: column;
+      flex-grow: 1;
+      padding: 12px 24px 24px;
+    }
+
+    & .drawer__nav {
+      & ul {
+        margin: 0;
+      }
+
+      & li {
+        border-bottom: 1px solid var(--divider-menu);
+      }
+
+      & a,
+      & button {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 0;
+
+        color: inherit;
+        font: inherit;
+        font-weight: 600;
+        text-align: left;
+        text-decoration: none;
+        background: none;
+        border: 0;
+        cursor: pointer;
+
+        &:hover,
+        &:active {
+          color: var(--tertiary);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--white);
+          outline-offset: 2px;
+        }
+      }
+    }
+
+    & .drawer__socials {
+      /* Pinned to the bottom of the drawer */
+      margin-top: auto;
+      color: var(--muted-grey);
+
+      & p {
+        margin: 0 0 4px;
+      }
+    }
+
+    & .drawer__social__links {
+      display: flex;
+      gap: var(--common-gap);
+      /* Pull the 44px targets left so the icons line up with the text */
+      margin-left: -0.625rem;
+
+      & a {
+        display: flex;
+        padding: 0.625rem;
+        color: var(--white);
+        border-radius: var(--common-border-radius);
+
+        &:hover,
+        &:active {
+          color: var(--tertiary);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--white);
+          outline-offset: 2px;
+        }
+      }
     }
   }
 
