@@ -32,6 +32,9 @@
   --dark-grey: #55555f;
   --error-red: #b3261e;
 
+  /* PMMM */
+  --madoka-pink: #f4a7c4;
+
   /* Common sizes */
   --common-border-radius: 6px;
   --common-gap: 8px;
@@ -229,6 +232,7 @@ ul {
   to {
     transform: scale(0) rotate(45deg);
     border-radius: 50%;
+    background-color: var(--madoka-pink);
   }
 }
 
@@ -236,5 +240,6 @@ ul {
   from {
     transform: scale(0) rotate(45deg);
     border-radius: 50%;
+    background-color: var(--madoka-pink);
   }
 }
