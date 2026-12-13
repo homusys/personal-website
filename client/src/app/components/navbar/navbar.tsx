@@ -18,11 +18,11 @@ export default function NavBar() {
               <a href=""> Experience </a>
             </li>
 
-            <li>
+            {/* <li>
               <a href="" className="strong">
                 Message me
               </a>
-            </li>
+            </li> */}
           </ul>
 
           <WorkStatus />
