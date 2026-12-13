@@ -91,7 +91,8 @@
 
     @media screen and (min-width: 30em) {
       width: fit-content;
-      gap: calc(var(--common-gap) * 4);
+      /* Each icon link adds 0.625rem padding, so the visible gap is larger */
+      gap: 1rem;
     }
 
     & > .hero__link {

@@ -21,7 +21,8 @@ section.role {
 
     @media screen and (min-width: 22em) {
       justify-content: flex-start;
-      gap: calc(var(--common-gap) * 4);
+      /* Matches .hero__links; each link adds 0.625rem padding to the visible gap */
+      gap: 1rem;
     }
 
     & > a {
