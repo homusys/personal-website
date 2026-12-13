@@ -6,6 +6,9 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { getDelay } from "@/app/utils/get_delay";
+import { getGrid } from "@/app/utils/get_grid";
+
 import "./intro_transition.css";
 
 // How long the grid stays solid before the center cell starts clearing.
@@ -30,11 +33,13 @@ type IntroTransitionProps = {
 };
 
 export default function IntroTransition({ onDone }: IntroTransitionProps) {
-  const [{ cols, rows }] = useState(getGrid);
+  const [grid] = useState(getGrid);
+  const { cols, rows } = grid;
   const [ready, setReady] = useState(false);
   const wordRef = useRef<HTMLDivElement>(null);
 
-  const total = getDelay(cols, rows, 0) + CELL_MS;
+  // Cell 0 is a corner, the farthest from the centre, so it starts last.
+  const total = getDelay(grid, 0, START_MS, STEP_MS) + CELL_MS;
   const finish = useEffectEvent(() => onDone());
 
   useEffect(() => {
@@ -134,7 +139,9 @@ export default function IntroTransition({ onDone }: IntroTransitionProps) {
         <div
           key={index}
           className="cell"
-          style={{ animationDelay: `${getDelay(cols, rows, index)}ms` }}
+          style={{
+            animationDelay: `${getDelay(grid, index, START_MS, STEP_MS)}ms`,
+          }}
         ></div>
       ))}
 
@@ -150,29 +157,6 @@ export default function IntroTransition({ onDone }: IntroTransitionProps) {
       </div>
     </div>
   );
-}
-
-function getGrid() {
-  const width = document.documentElement.clientWidth;
-  const height = document.documentElement.clientHeight;
-
-  const cellSize = width < 700 ? 60 : 100;
-
-  return {
-    cols: Math.floor(width / cellSize),
-    rows: Math.floor(height / cellSize),
-  };
-}
-
-function getDelay(colCount: number, rowCount: number, index: number) {
-  const cx = (colCount - 1) / 2;
-  const cy = (rowCount - 1) / 2;
-
-  const col = index % colCount; // position of a single cell within the row
-  const row = Math.floor(index / colCount); // how many full rows came before
-
-  const delay = START_MS + Math.hypot(col - cx, row - cy) * STEP_MS;
-  return delay;
 }
 
 function wait(ms: number) {
