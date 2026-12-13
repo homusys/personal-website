@@ -11,10 +11,7 @@ export default function NavigationButton({
 }: NavigationButtonProps) {
   return (
     <button type="button" className={`navigation__button fs-body ${className}`}>
-      <span className="label">
-        {label}
-      </span>
-
+      {label}
       <svg className="icon icon--size-m icon__shadow" aria-hidden="true">
         <use href="icons.svg#arrow-up-right-small" />
       </svg>
