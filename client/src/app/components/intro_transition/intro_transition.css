@@ -51,13 +51,6 @@
   }
 }
 
-@keyframes cellOut {
-  to {
-    transform: scale(0) rotate(45deg);
-    border-radius: 50%;
-  }
-}
-
 @keyframes drop {
   from {
     transform: translateY(-40px);

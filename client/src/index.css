@@ -224,3 +224,10 @@ ul {
   flex-direction: column;
   justify-content: center;
 }
+
+@keyframes cellOut {
+  to {
+    transform: scale(0) rotate(45deg);
+    border-radius: 50%;
+  }
+}
