@@ -29,11 +29,4 @@
     outline: 2px solid var(--white);
     outline-offset: 2px;
   }
-
-  & .label {
-    display: inline-grid;
-    & > * {
-      grid-area: 1 / 1;
-    }
-  }
 }

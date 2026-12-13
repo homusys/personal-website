@@ -11,7 +11,7 @@ export default function NavigationButton({
 }: NavigationButtonProps) {
   return (
     <button type="button" className={`navigation__button fs-body ${className}`}>
-      <span aria-live="polite" className="label">
+      <span className="label">
         {label}
       </span>
 
