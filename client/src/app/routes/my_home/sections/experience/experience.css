@@ -3,6 +3,7 @@ section.experience {
   flex-direction: column;
   margin-top: var(--section-top-margin);
   gap: var(--common-gap);
+  scroll-margin-top: 4rem;
 
   & > .experience__filter__button__group {
     background-color: var(--white);

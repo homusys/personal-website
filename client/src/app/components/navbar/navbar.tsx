@@ -15,7 +15,13 @@ export default function NavBar() {
         <nav className="nav">
           <ul className="nav__links fs-small">
             <li>
-              <a href=""> Experience </a>
+              <button
+                onClick={() =>
+                  document.querySelector("section#experience")?.scrollIntoView()
+                }
+              >
+                Experience
+              </button>
             </li>
 
             {/* <li>

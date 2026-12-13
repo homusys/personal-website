@@ -52,9 +52,11 @@
 }
 
 .nav__link,
-.nav__links a {
+.nav__links button {
   color: var(--white);
   text-decoration: none;
+  border: 0;
+  cursor: pointer;
 
   &:hover,
   &:active {

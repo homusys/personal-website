@@ -40,7 +40,7 @@ export default function ExperienceSection() {
   );
 
   return (
-    <section className="experience">
+    <section id="experience" className="experience">
       <ExperienceFilterButtonGroup
         filterState={filter}
         updateFilter={(newVal) => setFilter(newVal)}
