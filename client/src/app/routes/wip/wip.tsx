@@ -1,17 +1,14 @@
-import { NavLink } from "react-router";
-
 import "./wip.css";
+import NavigationButton from "@/app/components/navigation_button/navigation_button";
 
 export default function WIP() {
   return (
     <>
       <div id="wip">
         <span>
-          <h3 className="font-header">Currently in development 🚧</h3>
+          <h1 className="font-header">Currently in development 🚧</h1>
         </span>
-        <NavLink to="/" className="link--strong-true">
-          Go back
-        </NavLink>
+        <NavigationButton to="/" label="Go back" />
       </div>
     </>
   );
