@@ -4,6 +4,7 @@
   align-items: center;
 
   position: relative;
+  transition: transform var(--drawer-transition-duration) ease-in-out;
 
   /* base = phones */
   @media (min-width: 30em) {
@@ -12,6 +13,10 @@
 
   @media (min-width: 40em) {
     /* 640px */
+  }
+
+  &.push {
+    transform: translateX(calc(-1 * var(--drawer-width)));
   }
 
   & > .layout__children {

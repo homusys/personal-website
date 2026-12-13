@@ -1,0 +1,82 @@
+dialog.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: var(--drawer-width);
+  border: 0;
+  border-left: 1px solid var(--divider);
+  border-top-left-radius: var(--common-border-radius);
+  border-bottom-left-radius: var(--common-border-radius);
+  padding: 0;
+
+  background-color: var(--surface);
+  /* <dialog> defaults to color: CanvasText instead of inheriting from body */
+  color: var(--white);
+
+  transform: translateX(100%);
+  transition:
+    transform var(--drawer-transition-duration) ease-in-out,
+    overlay var(--drawer-transition-duration) allow-discrete,
+    display var(--drawer-transition-duration) allow-discrete;
+
+  &[open] {
+    transform: translateX(0);
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+
+  & > .wrapper {
+    display: flex;
+    flex-direction: column;
+
+    & header {
+      display: flex;
+      flex-direction: row;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--divider);
+      font-size: 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    & .drawer__close {
+      border: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+
+      &:hover,
+      &:active {
+        color: var(--tertiary);
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--white);
+        outline-offset: 2px;
+      }
+    }
+
+    & .contents {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  & .wrapper {
+    min-width: 100%;
+    min-height: 100%;
+  }
+
+  &::backdrop {
+    backdrop-filter: blur(0.2rem);
+  }
+}
+
+body:has(dialog.drawer[open]) {
+  overflow: hidden;
+}

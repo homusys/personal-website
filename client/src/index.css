@@ -60,6 +60,9 @@
   --bp-40: 40em;
 
   --max-width: 48rem;
+
+  --drawer-width: min(80vw, 20rem);
+  --drawer-transition-duration: 240ms;
 }
 
 *,
