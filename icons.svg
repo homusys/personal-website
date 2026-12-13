@@ -83,7 +83,7 @@
   </symbol>  
 
   <symbol id="close" viewBox="0 0 24 24">
-    <path fill="currentColor" d="M10.586 12L2.793 4.207l1.414-1.414L12 10.586l7.793-7.793l1.414 1.414L13.414 12l7.793 7.793l-1.414 1.414L12 13.414l-7.793 7.793l-1.414-1.414z" />
+    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 6l12 12m0-12L6 18" />
   </symbol>  
 
   <symbol id="source-code" viewBox="0 0 24 24">
