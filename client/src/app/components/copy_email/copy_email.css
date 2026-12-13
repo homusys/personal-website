@@ -3,6 +3,7 @@
   border: 2px dashed var(--accent);
   border-radius: var(--common-border-radius);
   color: var(--accent);
+  cursor: pointer;
   padding: 0.4rem;
 
   font-weight: 600;
