@@ -36,6 +36,21 @@
   & .nav__burger {
     color: var(--white);
     border: 0;
+    cursor: pointer;
+
+    &:hover,
+    &:active {
+      color: var(--tertiary);
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+    }
 
     @media screen and (min-width: 40em) {
       display: none;
