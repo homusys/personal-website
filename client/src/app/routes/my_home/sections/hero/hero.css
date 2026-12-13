@@ -35,7 +35,8 @@
 
   & > .hero__headline {
     display: flex;
-    color: var(--tertiary);
+    /* White, not --tertiary: yellow is reserved for section eyebrows */
+    color: var(--white);
     font-weight: 600;
     grid-column: 1 / span 4;
     margin-top: var(--common-gap);
@@ -47,31 +48,14 @@
   }
 
   & > .hero__subheadline {
-    color: var(--light-purple);
     grid-column: 1 / span 4;
+    margin-top: var(--common-gap);
+    opacity: 0.9;
 
     @media screen and (min-width: 40em) {
       grid-column: 1 / span 3;
       grid-row: 3 / span 1;
     }
-  }
-
-  & > .hero__bio {
-    display: flex;
-    flex-direction: row;
-    text-align: left;
-    grid-column: 1 / span 4;
-    margin-top: var(--common-gap);
-    opacity: 0.9;
-  }
-
-  & > .hero__intro {
-    display: flex;
-    flex-direction: row;
-    text-align: left;
-    grid-column: 1 / span 4;
-    margin-top: var(--common-gap);
-    opacity: 0.9;
   }
 
   & > .hero__quick__facts {

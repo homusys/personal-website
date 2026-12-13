@@ -1,14 +1,10 @@
 export const FULLNAME = "Carl Arzadon";
-export const HEADLINE =
-  "Full-stack engineer with a strong focus on backend and database development";
-export const SUB_HEADLINE = "with hands-on embedded programming experience";
-export const BIO = `[currentAge] y/o computer engineering graduate from the Philippines.`;
-export const INTRO =
-  "I have a strong interest in both software and hardware and enjoy \
-  integrating both into one system.";
+export const HEADLINE = "Full-stack software engineer from the Philippines.";
+export const SUB_HEADLINE =
+  "Backend-focused at work, with hands-on embedded programming experience.";
 export const QUICK_FACTS = [
-  "Urdaneta City, PH",
-  "BS CpE, 2026",
+  "BS Computer Engineering, 2026",
+  "Working full-time",
   "Open to part-time & remote roles",
 ];
 

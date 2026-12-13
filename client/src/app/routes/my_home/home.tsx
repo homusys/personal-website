@@ -5,10 +5,8 @@ import HeroSection from "./sections/hero/hero";
 import OtherSection from "./sections/others/others";
 import RoleSection from "./sections/role/role";
 import {
-  BIO,
   FULLNAME,
   HEADLINE,
-  INTRO,
   OTHER_EYEBROW,
   OTHER_HEADING,
   QUICK_FACTS,
@@ -27,8 +25,6 @@ export default function Home() {
           heroFullname={FULLNAME}
           heroHeadline={HEADLINE}
           heroSubHeadline={SUB_HEADLINE}
-          heroBio={BIO}
-          heroIntroduction={INTRO}
           heroQuickFacts={QUICK_FACTS}
         />
         <ExperienceSection />

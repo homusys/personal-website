@@ -3,7 +3,6 @@ import React, { useEffect, useRef, useState } from "react";
 import profileImg from "@/assets/profile.png";
 import CopyEmail from "@/app/components/copy_email/copy_email";
 import { GITHUB_URL, LINKEDIN_URL } from "@/app/constants";
-import { getCurrentAge } from "@/app/utils/get_current_age";
 import { getEmail } from "@/app/utils/get_email";
 
 import "./hero.css";
@@ -46,8 +45,6 @@ type HeroSectionProps = {
   heroFullname: string;
   heroHeadline: string;
   heroSubHeadline: string;
-  heroBio: string;
-  heroIntroduction: string;
   heroQuickFacts: string[];
 };
 
@@ -55,8 +52,6 @@ export default function HeroSection({
   heroFullname,
   heroHeadline,
   heroSubHeadline,
-  heroBio,
-  heroIntroduction,
   heroQuickFacts,
 }: HeroSectionProps) {
   const [isRunning, setIsRunning] = useState(true);
@@ -108,13 +103,9 @@ export default function HeroSection({
       <div className="hero__headline text__shadow fs-headline">
         {heroHeadline}
       </div>
-      <div className="hero__subheadline text__shadow fs-small">
+      <div className="hero__subheadline text__shadow fs-body">
         {heroSubHeadline}
       </div>
-      <div className="hero__bio text__shadow fs-body">
-        {heroBio.replace("[currentAge]", String(getCurrentAge()))}
-      </div>
-      <div className="hero__intro text__shadow fs-body">{heroIntroduction}</div>
       <div className="hero__links">
         <CopyEmail />
         <HeroLink
