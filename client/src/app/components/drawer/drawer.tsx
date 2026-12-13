@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import "./drawer.css";
 
 type DrawerProps = {
@@ -19,7 +19,7 @@ export default function Drawer({ drawerOpen, onClose }: DrawerProps) {
    * Thus, an inner <div> will store the actual content of the drawer while
    * the <dialog> element will be the target event for invoking `close()`.
    */
-  function handleClick(event: React.MouseEvent) {
+  function handleClick(event: MouseEvent<HTMLDialogElement>) {
     if (event.target === event.currentTarget) onClose();
   }
 
