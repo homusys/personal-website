@@ -1,7 +1,11 @@
-import { Outlet } from "react-router";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { Outlet, useLocation, useNavigate } from "react-router";
 
 import IntroTransition from "@/app/components/intro_transition/intro_transition";
-import { useState } from "react";
+import RouteTransition, {
+  type TransitionState,
+} from "@/app/components/route_transition/route_transition";
+import { RouteTransitionContext } from "@/app/components/route_transition/route_transition_context";
 
 export default function RootLayout() {
   const [showIntro, setShowIntro] = useState(() => {
@@ -17,6 +21,47 @@ export default function RootLayout() {
       return false;
     }
   });
+  const [transitionState, setTransitionState] =
+    useState<TransitionState>("idle");
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  const targetRef = useRef<string | null>(null);
+
+  function transitionTo(to: string) {
+    // One transition at a time, and never on top of the intro
+    if (showIntro || transitionState !== "idle") return;
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      navigate(to);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
+    targetRef.current = to;
+    setTransitionState("covering");
+  }
+
+  function handleCovered() {
+    setTransitionState("covered");
+    if (targetRef.current) navigate(targetRef.current);
+  }
+
+  // Reveal only once the new route has committed under the cover.
+  const onLocationChange = useEffectEvent(() => {
+    if (transitionState !== "covered") return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setTransitionState("revealing");
+  });
+
+  useEffect(() => {
+    onLocationChange();
+  }, [location.key]);
+
+  function handleRevealed() {
+    targetRef.current = null;
+    setTransitionState("idle");
+  }
 
   /**
    * This function will be invoked once the intro finishes running.
@@ -35,11 +80,18 @@ export default function RootLayout() {
   }
 
   return (
-    <>
+    <RouteTransitionContext value={transitionTo}>
+      {transitionState !== "idle" && (
+        <RouteTransition
+          state={transitionState}
+          onCovered={handleCovered}
+          onRevealed={handleRevealed}
+        />
+      )}
       {showIntro && <IntroTransition onDone={finishIntro} />}
       <div className="page">
         <Outlet />
       </div>
-    </>
+    </RouteTransitionContext>
   );
 }

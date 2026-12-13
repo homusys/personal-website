@@ -231,3 +231,10 @@ ul {
     border-radius: 50%;
   }
 }
+
+@keyframes cellIn {
+  from {
+    transform: scale(0) rotate(45deg);
+    border-radius: 50%;
+  }
+}
