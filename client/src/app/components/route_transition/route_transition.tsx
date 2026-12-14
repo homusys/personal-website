@@ -11,7 +11,7 @@ const START_MS = 0;
 const STEP_MS = 35;
 
 // Maximum degree of rotation
-const MAX_ROT_DEG = 95;
+const MAX_ROT_DEG = 135;
 
 // Animation duration. Will also change the value from the css file.
 const CELL_MS = 275;
