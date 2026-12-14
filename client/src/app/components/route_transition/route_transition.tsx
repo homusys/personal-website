@@ -28,7 +28,7 @@ export default function RouteTransition({
 }: RouteTransitionProps) {
   const [grid] = useState(getGrid);
   const { cols, rows } = grid;
-  const order = state === "revealing" ? "centre-first" : "edges-first";
+  const order = state === "revealing" ? "center-first" : "edges-first";
   const finish = useEffectEvent(() =>
     state === "covering" ? onCovered() : onRevealed(),
   );

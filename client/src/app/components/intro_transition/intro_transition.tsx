@@ -25,7 +25,7 @@ const DROP_START_MS = 150;
 
 const DROP_STEP_MS = 110;
 
-// How long the name takes to fly from the centre to the navbar logo.
+// How long the name takes to fly from the center to the navbar logo.
 const FLY_MS = 550;
 
 type IntroTransitionProps = {
@@ -38,7 +38,7 @@ export default function IntroTransition({ onDone }: IntroTransitionProps) {
   const [ready, setReady] = useState(false);
   const wordRef = useRef<HTMLDivElement>(null);
 
-  // Cell 0 is a corner, the farthest from the centre, so it starts last.
+  // Cell 0 is a corner, the farthest from the center, so it starts last.
   const total = getDelay(grid, 0, START_MS, STEP_MS) + CELL_MS;
   const finish = useEffectEvent(() => onDone());
 
@@ -68,7 +68,7 @@ export default function IntroTransition({ onDone }: IntroTransitionProps) {
 
     let anim: Animation | undefined;
 
-    // Moves the centred name onto the navbar logo, then ends the intro.
+    // Moves the centered name onto the navbar logo, then ends the intro.
     function flyToLogo() {
       const wordEl = wordRef.current;
       const logoEl = document.getElementById("navLogo");
@@ -79,8 +79,8 @@ export default function IntroTransition({ onDone }: IntroTransitionProps) {
       const word = wordEl.getBoundingClientRect();
       const logo = logoEl.getBoundingClientRect();
 
-      // Line up centres, not top-left corners: the flex word and the inline
-      // logo have different box heights, but their centres match.
+      // Line up centers, not top-left corners: the flex word and the inline
+      // logo have different box heights, but their centers match.
       const dx = logo.left + logo.width / 2 - (word.left + word.width / 2);
       const dy = logo.top + logo.height / 2 - (word.top + word.height / 2);
       const s = logo.width / word.width;

@@ -1,12 +1,12 @@
 import type { Grid } from "@/app/utils/get_grid";
 
-export type DelayOrder = "centre-first" | "edges-first";
+export type DelayOrder = "center-first" | "edges-first";
 
 /**
- * Animation delay for one grid cell, based on its distance from the centre.
- * "centre-first" starts the centre cell first and spreads outward (the
+ * Animation delay for one grid cell, based on its distance from the center.
+ * "center-first" starts the center cell first and spreads outward (the
  * intro). "edges-first" starts the corners first and closes in on the
- * centre (a cover that reverses the intro).
+ * center (a cover that reverses the intro).
  *
  * @param grid the grid's column and row counts
  * @param index the cell's position in the grid, row by row
@@ -19,7 +19,7 @@ export function getDelay(
   index: number,
   startMs: number,
   stepMs: number,
-  order: DelayOrder = "centre-first",
+  order: DelayOrder = "center-first",
 ) {
   const cx = (grid.cols - 1) / 2;
   const cy = (grid.rows - 1) / 2;
@@ -28,7 +28,7 @@ export function getDelay(
   const row = Math.floor(index / grid.cols); // how many full rows came before
 
   const distance = Math.hypot(col - cx, row - cy);
-  // The corners are the farthest cells from the centre.
+  // The corners are the farthest cells from the center.
   const maxDistance = Math.hypot(cx, cy);
 
   const steps = order === "edges-first" ? maxDistance - distance : distance;
