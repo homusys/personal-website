@@ -6,7 +6,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { getDelay } from "@/app/utils/get_delay";
+import { getDelay, getDistance } from "@/app/utils/get_delay";
 import { getGrid } from "@/app/utils/get_grid";
 
 import "./intro_transition.css";
@@ -17,6 +17,9 @@ const START_MS = 1200;
 // Extra delay for each cell of distance (delay is higher the farther it
 // is from the center).
 const STEP_MS = 95;
+
+// Maximum degree of rotation
+const MAX_ROT_DEG = 45;
 
 // Animation duration. Will also change the value from the css file.
 const CELL_MS = 420;
@@ -139,9 +142,12 @@ export default function IntroTransition({ onDone }: IntroTransitionProps) {
         <div
           key={index}
           className="cell"
-          style={{
-            animationDelay: `${getDelay(grid, index, START_MS, STEP_MS)}ms`,
-          }}
+          style={
+            {
+              animationDelay: `${getDelay(grid, index, START_MS, STEP_MS)}ms`,
+              "--rot": `${getDistance(grid, index).closeness * MAX_ROT_DEG}deg`,
+            } as CSSProperties
+          }
         ></div>
       ))}
 

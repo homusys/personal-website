@@ -233,7 +233,7 @@ ul {
 
 @keyframes cellOut {
   to {
-    transform: scale(0) rotate(45deg);
+    transform: scale(0) rotate(var(--rot, 45deg));
     border-radius: 50%;
     background-color: var(--madoka-pink);
   }
@@ -241,7 +241,7 @@ ul {
 
 @keyframes cellIn {
   from {
-    transform: scale(0) rotate(45deg);
+    transform: scale(0) rotate(var(--rot, 45deg));
     border-radius: 50%;
     background-color: var(--madoka-pink);
   }

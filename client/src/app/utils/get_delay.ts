@@ -42,5 +42,8 @@ export function getDistance(grid: Grid, index: number) {
   // The corners are the farthest cells from the center.
   const maxDistance = Math.hypot(cx, cy);
 
-  return { distance, maxDistance };
+  // A 1x1 grid's only cell is the center
+  const closeness = maxDistance === 0 ? 1 : 1 - distance / maxDistance;
+
+  return { distance, maxDistance, closeness };
 }
