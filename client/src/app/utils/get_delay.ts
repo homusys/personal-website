@@ -21,6 +21,17 @@ export function getDelay(
   stepMs: number,
   order: DelayOrder = "center-first",
 ) {
+  const { distance, maxDistance } = getDistance(grid, index);
+  const steps = order === "edges-first" ? maxDistance - distance : distance;
+  return startMs + steps * stepMs;
+}
+
+/**
+ *
+ * @param grid the grid's column and row counts
+ * @param index the cell's position in the grid, row by row
+ */
+export function getDistance(grid: Grid, index: number) {
   const cx = (grid.cols - 1) / 2;
   const cy = (grid.rows - 1) / 2;
 
@@ -31,6 +42,5 @@ export function getDelay(
   // The corners are the farthest cells from the center.
   const maxDistance = Math.hypot(cx, cy);
 
-  const steps = order === "edges-first" ? maxDistance - distance : distance;
-  return startMs + steps * stepMs;
+  return { distance, maxDistance };
 }
