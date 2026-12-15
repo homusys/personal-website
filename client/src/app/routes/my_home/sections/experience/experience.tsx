@@ -176,7 +176,10 @@ function ExperienceItem({ data }: ExperienceItemProps) {
       </span>
 
       {data.accomplishments.length > 0 && (
-        <ul data-expanded={isExpanded} className="item__accomplishments">
+        <ul
+          data-expanded={isExpanded}
+          className="item__accomplishments fs-body"
+        >
           <li>{data.accomplishments[0]}</li>
 
           <li className="more" inert={!isExpanded}>
@@ -184,9 +187,7 @@ function ExperienceItem({ data }: ExperienceItemProps) {
               {data.accomplishments
                 .slice(1)
                 .map((entry: string, index: number) => (
-                  <li key={`accomplishment-${index}`} className="fs-body">
-                    {entry}
-                  </li>
+                  <li key={`accomplishment-${index}`}>{entry}</li>
                 ))}
             </ul>
           </li>
