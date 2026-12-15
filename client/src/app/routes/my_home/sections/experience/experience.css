@@ -51,6 +51,10 @@ section.experience {
         font-weight: 600;
       }
 
+      & svg.icon {
+        flex-shrink: 0;
+      }
+
       & > .item__group {
         display: flex;
         flex-direction: row;
