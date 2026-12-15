@@ -51,13 +51,6 @@ section.experience {
         font-weight: 600;
       }
 
-      & svg.icon {
-        aspect-ratio: 1/1;
-        display: inline-block;
-        width: var(--icon--size-s);
-        flex-shrink: 0;
-      }
-
       & > .item__group {
         display: flex;
         flex-direction: row;

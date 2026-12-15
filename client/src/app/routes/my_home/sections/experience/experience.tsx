@@ -148,27 +148,27 @@ function ExperienceItem({ data }: ExperienceItemProps) {
       <h3 className="item__title fs-title">{data.title}</h3>
       <div className="item__group">
         <span className="icon__span">
-          <svg className="icon">
+          <svg className="icon icon--size-s">
             <use href="icons.svg#calendar-1" />
           </svg>
           {getExperienceDate(data.start_date)}
         </span>
 
         <span className="icon__span">
-          <svg className="icon">
+          <svg className="icon icon--size-s">
             <use href="icons.svg#calendar-2" />
           </svg>
           {getExperienceDate(data.end_date)}
         </span>
       </div>
       <span className="icon__span">
-        <svg className="icon">
+        <svg className="icon icon--size-s">
           <use href="icons.svg#organization" />
         </svg>
         {data.organization}
       </span>
       <span className="icon__span">
-        <svg className="icon">
+        <svg className="icon icon--size-s">
           <use href="icons.svg#map-pin" />
         </svg>
         {data.location}
@@ -199,7 +199,7 @@ function ExperienceItem({ data }: ExperienceItemProps) {
             ))}
           {hasImages() && (
             <button className="action font-mono" onClick={() => showStory()}>
-              <svg className="icon">
+              <svg className="icon icon--size-s">
                 <use href="icons.svg#images" />
               </svg>
               view story
