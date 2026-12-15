@@ -57,8 +57,12 @@ section.experience {
 
       & > .item__group {
         display: flex;
-        flex-direction: row;
-        gap: 1.5rem;
+        flex-direction: column;
+
+        @media screen and (min-width: 30em) {
+          flex-direction: row;
+          gap: 1.5rem;
+        }
       }
 
       & > .item__accomplishments {
