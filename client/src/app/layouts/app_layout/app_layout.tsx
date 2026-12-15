@@ -32,7 +32,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               className="back__to__top font-mono text__shadow"
               onClick={scrollToTop}
             >
-              <svg className="icon icon--size-m icon__shadow">
+              <svg aria-hidden="true" className="icon icon--size-m icon__shadow">
                 <use href="icons.svg#arrow-up-small" />
               </svg>
               back to top

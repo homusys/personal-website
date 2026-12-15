@@ -149,27 +149,27 @@ function ExperienceItem({ data }: ExperienceItemProps) {
       <h3 className="item__title fs-title">{data.title}</h3>
       <div className="item__group">
         <span className="icon__span">
-          <svg className="icon icon--size-s">
+          <svg aria-hidden="true" className="icon icon--size-s">
             <use href="icons.svg#calendar-1" />
           </svg>
           {getExperienceDate(data.start_date)}
         </span>
 
         <span className="icon__span">
-          <svg className="icon icon--size-s">
+          <svg aria-hidden="true" className="icon icon--size-s">
             <use href="icons.svg#calendar-2" />
           </svg>
           {getExperienceDate(data.end_date)}
         </span>
       </div>
       <span className="icon__span">
-        <svg className="icon icon--size-s">
+        <svg aria-hidden="true" className="icon icon--size-s">
           <use href="icons.svg#organization" />
         </svg>
         {data.organization}
       </span>
       <span className="icon__span">
-        <svg className="icon icon--size-s">
+        <svg aria-hidden="true" className="icon icon--size-s">
           <use href="icons.svg#map-pin" />
         </svg>
         {data.location}
@@ -201,7 +201,7 @@ function ExperienceItem({ data }: ExperienceItemProps) {
           onClick={() => setIsExpanded((expanded) => !expanded)}
         >
           {`Show ${isExpanded ? "Less" : `${data.accomplishments.length - 1} More`}`}
-          <svg className="icon icon--size-m">
+          <svg aria-hidden="true" className="icon icon--size-m">
             <use href="icons.svg#chevron-down" />
           </svg>
         </button>
@@ -217,7 +217,7 @@ function ExperienceItem({ data }: ExperienceItemProps) {
                 target="_blank"
                 className="action font-mono"
               >
-                <svg className="icon">
+                <svg aria-hidden="true" className="icon">
                   <use href="icons.svg#source-code" />
                 </svg>
                 {project.label}
@@ -225,7 +225,7 @@ function ExperienceItem({ data }: ExperienceItemProps) {
             ))}
           {hasImages() && (
             <button className="action font-mono" onClick={() => showStory()}>
-              <svg className="icon icon--size-s">
+              <svg aria-hidden="true" className="icon icon--size-s">
                 <use href="icons.svg#images" />
               </svg>
               view story
@@ -354,7 +354,7 @@ function Story({ ref, images, storyVisible, onClose }: StoryProps) {
         aria-label="Close story"
         onClick={() => ref.current?.close()}
       >
-        <svg className="icon" aria-hidden="true">
+        <svg aria-hidden="true" className="icon">
           <use href="icons.svg#close" />
         </svg>
       </button>
