@@ -106,6 +106,7 @@ function ExperienceItem({ data }: ExperienceItemProps) {
     timeZone: "UTC",
   };
 
+  const [isExpanded, setIsExpanded] = useState(false);
   const [storyVisible, setStoryVisible] = useState(false);
   const storiesModal = useRef<HTMLDialogElement>(null);
 
@@ -173,13 +174,37 @@ function ExperienceItem({ data }: ExperienceItemProps) {
         </svg>
         {data.location}
       </span>
-      <ul className="item__accomplishments">
-        {data.accomplishments.map((entry: string, index: number) => (
-          <li key={index} className="fs-body">
-            {entry}
+
+      {data.accomplishments.length > 0 && (
+        <ul data-expanded={isExpanded} className="item__accomplishments">
+          <li>{data.accomplishments[0]}</li>
+
+          <li className="more" inert={!isExpanded}>
+            <ul className="more__inner">
+              {data.accomplishments
+                .slice(1)
+                .map((entry: string, index: number) => (
+                  <li key={`accomplishment-${index}`} className="fs-body">
+                    {entry}
+                  </li>
+                ))}
+            </ul>
           </li>
-        ))}
-      </ul>
+        </ul>
+      )}
+
+      {data.accomplishments.length > 1 && (
+        <button
+          aria-expanded={isExpanded}
+          className="expand__button fs-body"
+          onClick={() => setIsExpanded((expanded) => !expanded)}
+        >
+          {`Show ${isExpanded ? "Less" : `${data.accomplishments.length - 1} More`}`}
+          <svg className="icon icon--size-m">
+            <use href="icons.svg#chevron-down" />
+          </svg>
+        </button>
+      )}
 
       {(hasProjectLinks() || hasImages()) && (
         <div className="item__actions">
