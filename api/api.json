@@ -7,7 +7,8 @@
       "title": "Full-stack Developer",
       "organization": "Fintech Startup (name withheld)",
       "type": "work",
-      "location": "Muntinlupa, Metro Manila, Philippines",
+      "private": true,
+      "location": "Muntinlupa, Metro Manila",
       "start_date": "2026-10",
       "end_date": "",
       "accomplishments": [
@@ -32,9 +33,9 @@
     },
     {
       "title": "Web Developer Intern",
-      "organization": "Department of the Interior and Local Government - CAR",
+      "organization": "DILG – CAR (government)",
       "type": "work",
-      "location": "Baguio City, Benguet, Philippines",
+      "location": "Baguio City, Benguet",
       "start_date": "2025-06",
       "end_date": "2025-08",
       "accomplishments": [
@@ -90,9 +91,9 @@
     },
     {
       "title": "Embedded Systems Programmer",
-      "organization": "Project-Based/Freelance",
+      "organization": "Project-based / freelance",
       "type": "work",
-      "location": "Urdaneta City, Pangasinan, Philippines",
+      "location": "Urdaneta City, Pangasinan",
       "start_date": "2024-03",
       "end_date": "2024-04",
       "accomplishments": [
@@ -105,7 +106,7 @@
       ],
       "project_links": [
         {
-          "label": "source",
+          "label": "Source code",
           "url": "https://github.com/homusys/wireless-sensor-based-traffic-control-system"
         }
       ],
@@ -131,9 +132,9 @@
     },
     {
       "title": "Bachelor of Science in Computer Engineering",
-      "organization": "Pangasinan State University - Urdaneta Campus",
+      "organization": "Pangasinan State University – Urdaneta Campus",
       "type": "academic",
-      "location": "Urdaneta City, Pangasinan, Philippines",
+      "location": "Urdaneta City, Pangasinan",
       "start_date": "2022-08",
       "end_date": "2026-07",
       "accomplishments": [],

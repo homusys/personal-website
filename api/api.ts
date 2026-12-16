@@ -16,6 +16,7 @@ export type Experience = {
   title: string;
   organization: string;
   type: EntryType;
+  private?: boolean; // shows a "Private · NDA" badge
   location: string;
   start_date: string; // "YYYY-MM"
   end_date: string; // "YYYY-MM"
