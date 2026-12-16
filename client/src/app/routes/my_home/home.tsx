@@ -1,4 +1,4 @@
-import MouseGlow from "@/app/components/mouse_glow/mouse-glow";
+import DriftingGems from "@/app/components/drifting_gems/drifting-gems";
 import AppLayout from "@/app/layouts/app_layout/app_layout";
 import ExperienceSection from "./sections/experience/experience";
 import HeroSection from "./sections/hero/hero";
@@ -20,7 +20,7 @@ import {
 export default function Home() {
   return (
     <>
-      <MouseGlow />
+      <DriftingGems />
       <AppLayout>
         <HeroSection
           heroFullname={FULLNAME}

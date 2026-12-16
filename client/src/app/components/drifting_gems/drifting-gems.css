@@ -1,16 +1,57 @@
-#mouseGlow {
-  --mouse-x: 50%;
-  --mouse-y: 50%;
-  background: radial-gradient(
-    circle at var(--mouse-x) var(--mouse-y),
-    #bf3f6c,
-    transparent 125px
-  );
-  filter: blur(75px);
-  mix-blend-mode: screen;
-  opacity: 0.4;
-
+#driftingGems {
+  /* fixed, not absolute: the gems travel in vh, so they must track the viewport while the page scrolls */
   position: fixed;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
+  z-index: -1;
+  /* Dim gems over the content column (--max-width, centred) so they don't distract from text;
+     the side margins stay full strength. On narrow screens the whole layer is dimmed. */
+  mask-image: linear-gradient(
+    to right,
+    black calc(50% - var(--max-width) / 2 - 4rem),
+    rgb(0 0 0 / 0.3) calc(50% - var(--max-width) / 2),
+    rgb(0 0 0 / 0.3) calc(50% + var(--max-width) / 2),
+    black calc(50% + var(--max-width) / 2 + 4rem)
+  );
+
+  & .gem {
+    position: absolute;
+    top: 0;
+    left: var(--left);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 1px;
+    background: var(--light-purple);
+    /* the shared random delay also offsets each gem's breath, so they don't pulse in unison */
+    animation:
+      rise var(--dur) linear var(--delay) infinite,
+      breathe 7s ease-in-out var(--delay) infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* transforms apply right to left: rotate into a diamond, then scaleY stretches it upright */
+@keyframes rise {
+  from {
+    transform: translateY(110vh) scaleY(1.4) rotate(45deg);
+  }
+  to {
+    transform: translateY(-10vh) scaleY(1.4) rotate(45deg);
+  }
+}
+
+@keyframes breathe {
+  /* opacity covers the diamond and its glow together, so both fade as one */
+  from {
+    opacity: 0;
+    box-shadow: 0 0 calc(var(--size) * 0.5) var(--mid-purple);
+  }
+  to {
+    opacity: 0.5;
+    box-shadow: 0 0 calc(var(--size) * 2.5) var(--mid-purple);
+  }
 }
