@@ -24,6 +24,11 @@
     flex-direction: column;
     margin: 12px 24px;
     max-width: var(--max-width);
+
+    /* One gap between all sections, set here instead of per section */
+    & > section + section {
+      margin-top: var(--section-gap);
+    }
   }
 
   & > .footer__wrapper {
@@ -41,7 +46,8 @@
     align-items: center;
     max-width: var(--max-width);
 
-    padding: 12px 24px 12px 24px;
+    /* Clear of the last section's divider, but less than a section gap */
+    padding: 2rem 24px 12px 24px;
     color: #9a9aa6;
 
     & > .back__to__top {

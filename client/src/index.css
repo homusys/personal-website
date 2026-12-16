@@ -38,7 +38,9 @@
   /* Common sizes */
   --common-border-radius: 6px;
   --common-gap: 8px;
-  --section-top-margin: 2rem;
+  /* Between home page sections; larger than any gap inside a section
+     (e.g. 2.5rem between experience entries) so sections read as separate */
+  --section-gap: clamp(4rem, 3rem + 4vw, 6rem);
 
   --icon--size-xs: 0.5rem;
   --icon--size-s: 1rem;

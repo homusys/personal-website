@@ -1,7 +1,6 @@
 section.experience {
   display: flex;
   flex-direction: column;
-  margin-top: var(--section-top-margin);
   gap: 1.25rem;
   scroll-margin-top: 4rem;
 
