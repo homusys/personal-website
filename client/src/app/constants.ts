@@ -11,6 +11,8 @@ export const QUICK_FACTS = [
 export const GITHUB_URL = "https://github.com/homusys";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/arzadoncarl/";
 
+export const EXPERIENCE_EYEBROW = "What I've been up to";
+
 export const OTHER_EYEBROW = "The Other Stuff";
 export const OTHER_HEADING = "Want to know me a bit more?";
 

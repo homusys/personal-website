@@ -41,7 +41,9 @@
 
   & > .hero__headline {
     display: flex;
-    /* White, not --tertiary: yellow is reserved for section eyebrows */
+    /* White, not --tertiary: yellow is reserved for section eyebrows, the
+       experience timeline's highlights (current node and date, rail top,
+       diamond) and the experience badges' focus ring */
     color: var(--white);
     font-weight: 600;
     grid-column: 1 / span 4;

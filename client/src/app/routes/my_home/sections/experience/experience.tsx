@@ -1,97 +1,66 @@
-import React, { useEffect, useRef, useState, type ReactNode } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import BlocksShuffle3Icon from "@iconify-react/svg-spinners/blocks-shuffle-3";
 
+import Eyebrow from "@/app/components/eyebrow/eyebrow";
 import api, { type Experience } from "@api/api";
 import "./experience.css";
 
-type FilterType = "work" | "academic";
-
-// Copy the array since sort mutates the original array
-const sortedExperience = [...api.experience]
-  .sort((a: Experience, b: Experience) => {
-    const aStartYear = Number(a.start_date.substring(0, 4));
-    const aStartDay = Number(a.start_date.substring(5));
-
-    const bStartYear = Number(b.start_date.substring(0, 4));
-    const bStartDay = Number(b.start_date.substring(5));
-
-    let result = 0;
-    result = aStartYear - bStartYear;
-
-    if (result === 0) {
-      result = aStartDay - bStartDay;
-    }
-
-    return result;
-  })
-  .reverse();
-
-export default function ExperienceSection() {
-  const [filter, setFilter] = useState<FilterType>("work");
-
-  const experienceNode = sortedExperience.map(
-    (data: Experience, _index: number) => {
-      if (filter !== data.type) {
-        return null;
-      }
-
-      return <ExperienceItem key={data.title + data.start_date} data={data} />;
-    },
-  );
-
-  return (
-    <section id="experience" className="experience">
-      <ExperienceFilterButtonGroup
-        filterState={filter}
-        updateFilter={(newVal) => setFilter(newVal)}
-      />
-      <ExperienceList>{experienceNode}</ExperienceList>
-    </section>
-  );
-}
-
-type ExperienceFilterButtonGroupProps = {
-  filterState: FilterType;
-  updateFilter: (newVal: FilterType) => void;
+const DATE_FORMAT: Intl.DateTimeFormatOptions = {
+  year: "numeric",
+  month: "short",
+  // "2025-06" parses as UTC, so format in UTC too or western visitors see May
+  timeZone: "UTC",
 };
 
-function ExperienceFilterButtonGroup({
-  filterState,
-  updateFilter,
-}: ExperienceFilterButtonGroupProps) {
-  function onClickHandle(event: React.MouseEvent<HTMLButtonElement>) {
-    const index = Number(event.currentTarget.dataset.index);
-    updateFilter((["work", "academic"] as FilterType[])[index]);
+const VISIBLE_TECHNOLOGIES = 4;
+
+// "YYYY-MM" strings sort correctly as text. Newest first.
+const sortedExperience = [...api.experience].sort((a, b) =>
+  b.start_date.localeCompare(a.start_date),
+);
+
+function formatDate(date: string) {
+  // en-US, not the visitor's locale, so the dates match the English page
+  return new Date(date).toLocaleString("en-US", DATE_FORMAT);
+}
+
+// "YYYY-MM" for the current month
+function getThisMonth() {
+  return new Date().toISOString().slice(0, 7);
+}
+
+// Counts both ends, so Jun–Aug is 3 months. An empty end date means now.
+function getDuration(start: string, end: string) {
+  const [startYear, startMonth] = start.split("-").map(Number);
+  const [endYear, endMonth] = (end || getThisMonth()).split("-").map(Number);
+  const months = (endYear - startYear) * 12 + (endMonth - startMonth) + 1;
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+
+  if (years === 0) {
+    return `${rest} mo`;
   }
 
-  return (
-    <div className="experience__filter__button__group box__shadow">
-      <button
-        data-index={0}
-        className={`${filterState === "work" ? "active" : ""} fs-small`}
-        onClick={onClickHandle}
-        aria-pressed={filterState === "work"}
-      >
-        Work
-      </button>
-      <button
-        data-index={1}
-        className={`${filterState === "academic" ? "active" : ""} fs-small`}
-        onClick={onClickHandle}
-        aria-pressed={filterState === "academic"}
-      >
-        Academic
-      </button>
-    </div>
-  );
+  return rest === 0 ? `${years} yr` : `${years} yr ${rest} mo`;
 }
 
-type ExperienceListProps = {
-  children: (ReactNode | null)[];
+type ExperienceSectionProps = {
+  eyebrow: string;
 };
 
-function ExperienceList({ children }: ExperienceListProps) {
-  return <div className="experience__list">{children}</div>;
+export default function ExperienceSection({ eyebrow }: ExperienceSectionProps) {
+  return (
+    <section id="experience" className="experience">
+      <h2 className="experience__heading">
+        <Eyebrow text={eyebrow} />
+      </h2>
+      <ol className="experience__list">
+        {sortedExperience.map((data: Experience) => (
+          <ExperienceItem key={data.title + data.start_date} data={data} />
+        ))}
+      </ol>
+    </section>
+  );
 }
 
 type ExperienceItemProps = {
@@ -99,31 +68,39 @@ type ExperienceItemProps = {
 };
 
 function ExperienceItem({ data }: ExperienceItemProps) {
-  const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
-    year: "numeric",
-    month: "long",
-    // "2025-06" parses as UTC, so format in UTC too or western visitors see May
-    timeZone: "UTC",
-  };
-
   const [isExpanded, setIsExpanded] = useState(false);
   const [storyVisible, setStoryVisible] = useState(false);
   const storiesModal = useRef<HTMLDialogElement>(null);
+  const id = useId();
 
-  function getExperienceDate(date: string) {
-    if (!date.toLowerCase()) {
-      return "Current";
+  const isCurrent = data.end_date === "";
+  const isGraduated =
+    data.type === "academic" && !isCurrent && data.end_date <= getThisMonth();
+  const hasHighlights = data.accomplishments.length > 0;
+  const moreHighlights = data.accomplishments.length - 1;
+  const hasTechnologies = data.technologies.length > 0;
+  const hasImages = data.image_links.length > 0;
+  const hasBadges = data.private || hasImages || data.project_links.length > 0;
+
+  const technologies = isExpanded
+    ? data.technologies
+    : data.technologies.slice(0, VISIBLE_TECHNOLOGIES);
+  const hiddenTechnologies = data.technologies.length - technologies.length;
+
+  // Also when there's one highlight but too many chips, or the +N could never open
+  const canExpand =
+    moreHighlights > 0 || data.technologies.length > VISIBLE_TECHNOLOGIES;
+  const highlightsId = `${id}-highlights`;
+  const technologiesId = `${id}-technologies`;
+  const titleId = `${id}-title`;
+
+  function getExpandLabel() {
+    if (isExpanded) {
+      return "Show less";
     }
 
-    return new Date(date).toLocaleString("default", DATE_OPTIONS);
-  }
-
-  function hasProjectLinks() {
-    return data.project_links.length > 0;
-  }
-
-  function hasImages() {
-    return data.image_links.length > 0;
+    // Counts the hidden chips when there are no more highlights to show
+    return `Show more (${moreHighlights > 0 ? moreHighlights : hiddenTechnologies})`;
   }
 
   function showStory() {
@@ -145,38 +122,104 @@ function ExperienceItem({ data }: ExperienceItemProps) {
   }
 
   return (
-    <div className="experience__item box__shadow">
-      <h3 className="item__title fs-title">{data.title}</h3>
-      <div className="item__group">
-        <span className="icon__span">
-          <svg aria-hidden="true" className="icon icon--size-s">
-            <use href="icons.svg#calendar-1" />
-          </svg>
-          {getExperienceDate(data.start_date)}
-        </span>
+    <li
+      className="experience__item"
+      data-current={isCurrent}
+      data-type={data.type}
+    >
+      {/* Separate elements: from 30em they stack into the date column */}
+      <p className="item__dates font-mono fs-meta">
+        <time className="date__start" dateTime={data.start_date}>
+          {formatDate(data.start_date)}
+        </time>
+        <span className="date__sep"> – </span>
+        {isCurrent ? (
+          <span className="date__end">Now</span>
+        ) : (
+          <time className="date__end" dateTime={data.end_date}>
+            {formatDate(data.end_date)}
+          </time>
+        )}
+        {data.type === "work" && (
+          <>
+            <span className="date__sep"> · </span>
+            <span className="date__duration">
+              {getDuration(data.start_date, data.end_date)}
+            </span>
+          </>
+        )}
+      </p>
 
+      <h3 id={titleId} className="item__title fs-title">
+        {data.title}
+      </h3>
+      <div className="item__meta fs-small">
         <span className="icon__span">
           <svg aria-hidden="true" className="icon icon--size-s">
-            <use href="icons.svg#calendar-2" />
+            <use href="icons.svg#organization" />
           </svg>
-          {getExperienceDate(data.end_date)}
+          {data.organization}
+          {isGraduated && " · graduated"}
+        </span>
+        <span className="icon__span">
+          <svg aria-hidden="true" className="icon icon--size-s">
+            <use href="icons.svg#map-pin" />
+          </svg>
+          {data.location}
         </span>
       </div>
-      <span className="icon__span">
-        <svg aria-hidden="true" className="icon icon--size-s">
-          <use href="icons.svg#organization" />
-        </svg>
-        {data.organization}
-      </span>
-      <span className="icon__span">
-        <svg aria-hidden="true" className="icon icon--size-s">
-          <use href="icons.svg#map-pin" />
-        </svg>
-        {data.location}
-      </span>
 
-      {data.accomplishments.length > 0 && (
+      {hasBadges && (
+        <div className="item__badges fs-small">
+          {data.private && (
+            <span className="badge badge--label">
+              <svg aria-hidden="true" className="icon icon--size-s">
+                <use href="icons.svg#lock" />
+              </svg>
+              <span className="badge__label">Private · NDA</span>
+            </span>
+          )}
+
+          {hasImages && (
+            <button
+              type="button"
+              className="badge has__tooltip"
+              onClick={() => showStory()}
+            >
+              <svg aria-hidden="true" className="icon icon--size-s">
+                <use href="icons.svg#images" />
+              </svg>
+              <span className="badge__label tooltip">
+                Photos ({data.image_links.length})
+              </span>
+            </button>
+          )}
+
+          {data.project_links.map((project) => (
+            <a
+              key={project.url}
+              href={project.url}
+              target="_blank"
+              className="badge has__tooltip"
+            >
+              <svg aria-hidden="true" className="icon icon--size-s">
+                <use href="icons.svg#source-code" />
+              </svg>
+              <span className="badge__label tooltip">
+                {project.label}
+                <span className="visually__hidden"> (opens in a new tab)</span>
+                <svg aria-hidden="true" className="icon icon--size-s">
+                  <use href="icons.svg#arrow-up-right-small" />
+                </svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      {hasHighlights && (
         <ul
+          id={highlightsId}
           data-expanded={isExpanded}
           className="item__accomplishments fs-body"
         >
@@ -194,63 +237,52 @@ function ExperienceItem({ data }: ExperienceItemProps) {
         </ul>
       )}
 
-      {data.accomplishments.length > 1 && (
+      {hasTechnologies && (
+        <div id={technologiesId} className="item__technologies">
+          {technologies.map((tech: string) => (
+            <span key={tech} className="technology__item font-mono">
+              {tech}
+            </span>
+          ))}
+          {hiddenTechnologies > 0 && (
+            <span className="technology__item font-mono">
+              +{hiddenTechnologies}
+            </span>
+          )}
+        </div>
+      )}
+
+      {canExpand && (
         <button
+          type="button"
           aria-expanded={isExpanded}
+          // "Show more (3)" alone doesn't say which entry; this reads the title after it
+          aria-describedby={titleId}
+          aria-controls={[
+            hasHighlights ? highlightsId : "",
+            hasTechnologies ? technologiesId : "",
+          ]
+            .join(" ")
+            .trim()}
           className="expand__button fs-body"
           onClick={() => setIsExpanded((expanded) => !expanded)}
         >
-          {`Show ${isExpanded ? "Less" : `${data.accomplishments.length - 1} More`}`}
+          {getExpandLabel()}
           <svg aria-hidden="true" className="icon icon--size-m">
             <use href="icons.svg#chevron-down" />
           </svg>
         </button>
       )}
 
-      {(hasProjectLinks() || hasImages()) && (
-        <div className="item__actions">
-          {hasProjectLinks() &&
-            data.project_links.map((project, index) => (
-              <a
-                key={index}
-                href={project.url}
-                target="_blank"
-                className="action font-mono"
-              >
-                <svg aria-hidden="true" className="icon">
-                  <use href="icons.svg#source-code" />
-                </svg>
-                {project.label}
-              </a>
-            ))}
-          {hasImages() && (
-            <button className="action font-mono" onClick={() => showStory()}>
-              <svg aria-hidden="true" className="icon icon--size-s">
-                <use href="icons.svg#images" />
-              </svg>
-              view story
-            </button>
-          )}
-
-          {hasImages() && (
-            <Story
-              ref={storiesModal}
-              images={data.image_links}
-              storyVisible={storyVisible}
-              onClose={() => closeStory()}
-            />
-          )}
-        </div>
+      {hasImages && (
+        <Story
+          ref={storiesModal}
+          images={data.image_links}
+          storyVisible={storyVisible}
+          onClose={() => closeStory()}
+        />
       )}
-
-      <div className="item__technologies">
-        {data.technologies.map((tech: string, index: number) => (
-          <span key={index} className="technology__item font-mono">
-            {tech}
-          </span>
-        ))}
-      </div>
-    </div>
+    </li>
   );
 }
 

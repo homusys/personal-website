@@ -5,6 +5,7 @@ import HeroSection from "./sections/hero/hero";
 import OtherSection from "./sections/others/others";
 import RoleSection from "./sections/role/role";
 import {
+  EXPERIENCE_EYEBROW,
   FULLNAME,
   HEADLINE,
   OTHER_EYEBROW,
@@ -27,7 +28,7 @@ export default function Home() {
           heroSubHeadline={SUB_HEADLINE}
           heroQuickFacts={QUICK_FACTS}
         />
-        <ExperienceSection />
+        <ExperienceSection eyebrow={EXPERIENCE_EYEBROW} />
         <OtherSection eyebrow={OTHER_EYEBROW} heading={OTHER_HEADING} />
         <RoleSection
           eyebrow={ROLE_EYEBROW}
