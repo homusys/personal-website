@@ -122,6 +122,19 @@
         flex-grow: 0;
       }
 
+      /* A colour change, not a filter: a filter would also brighten the
+         tooltip inside the link */
+      &:hover {
+        color: var(--mid-purple);
+        fill: var(--mid-purple);
+      }
+
+      &:active {
+        color: var(--light-purple);
+        fill: var(--light-purple);
+        transform: translateY(1px);
+      }
+
       &.link--strong-true {
         color: var(--accent);
         fill: var(--accent);
@@ -150,15 +163,6 @@
           outline-offset: 2px;
         }
       }
-    }
-
-    .hero__link:hover {
-      filter: brightness(1.4);
-    }
-
-    .hero__link:active {
-      filter: brightness(1.55);
-      transform: translateY(1px);
     }
 
     .hero__link:focus-visible {

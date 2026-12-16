@@ -30,12 +30,14 @@ section.role {
       color: var(--secondary);
       padding: 0.625rem;
 
+      /* A colour change, not a filter: a filter would also brighten the
+         tooltip inside the link */
       &:hover {
-        filter: brightness(1.4);
+        color: var(--mid-purple);
       }
 
       &:active {
-        filter: brightness(1.55);
+        color: var(--light-purple);
         transform: translateY(1px);
       }
 
