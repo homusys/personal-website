@@ -136,6 +136,19 @@ dialog.drawer {
           outline-offset: 2px;
         }
       }
+
+      /* The first link sits near the drawer's left edge, and the dialog clips
+         overflow, so a centred tooltip would be cut off. Align it to the
+         link's left edge; the arrow stays under the icon. */
+      & a:first-child > .tooltip {
+        left: 0;
+        translate: none;
+
+        &::after {
+          left: calc(0.625rem + var(--icon--size-m) / 2 - 5px);
+          translate: none;
+        }
+      }
     }
   }
 

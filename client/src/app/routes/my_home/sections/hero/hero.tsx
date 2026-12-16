@@ -13,7 +13,8 @@ type HeroLinkProps = {
   iconRef: string;
   emphasize: boolean;
   target?: string;
-  ariaLabel?: string;
+  // Shown as the hover/focus tooltip; also the link's accessible name
+  label: string;
 };
 
 function HeroLink({
@@ -22,14 +23,17 @@ function HeroLink({
   iconRef,
   emphasize,
   target,
-  ariaLabel,
+  label,
 }: HeroLinkProps) {
+  const opensNewTab = target === "_blank";
+
   return (
     <a
-      aria-label={ariaLabel}
       href={href}
       className={
-        emphasize ? "hero__link link--strong-true text__shadow" : "hero__link "
+        emphasize
+          ? "hero__link has__tooltip link--strong-true text__shadow"
+          : "hero__link has__tooltip"
       }
       target={target}
     >
@@ -37,6 +41,17 @@ function HeroLink({
       <svg className="icon icon--size-l icon__shadow" aria-hidden="true">
         <use href={iconRef} />
       </svg>
+      <span className="tooltip">
+        {label}
+        {opensNewTab && (
+          <>
+            <span className="visually__hidden"> (opens in a new tab)</span>
+            <svg aria-hidden="true" className="icon icon--size-s">
+              <use href="icons.svg#arrow-up-right-small" />
+            </svg>
+          </>
+        )}
+      </span>
     </a>
   );
 }
@@ -109,7 +124,7 @@ export default function HeroSection({
       <div className="hero__links">
         <CopyEmail />
         <HeroLink
-          ariaLabel="GitHub"
+          label="GitHub"
           text=""
           href={GITHUB_URL}
           iconRef="icons.svg#github"
@@ -117,7 +132,7 @@ export default function HeroSection({
           target="_blank"
         />
         <HeroLink
-          ariaLabel="LinkedIn"
+          label="LinkedIn"
           text=""
           href={LINKEDIN_URL}
           iconRef="icons.svg#linkedin"
@@ -125,7 +140,7 @@ export default function HeroSection({
           target="_blank"
         />
         <HeroLink
-          ariaLabel="Email"
+          label="Email"
           text=""
           href={`mailto:${getEmail()}`}
           iconRef="icons.svg#email"

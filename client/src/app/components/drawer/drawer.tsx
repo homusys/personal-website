@@ -93,15 +93,29 @@ export default function Drawer({ drawerOpen, onClose }: DrawerProps) {
           <div className="drawer__socials">
             <p className="font-mono fs-micro">Find me on</p>
             <div className="drawer__social__links">
-              <a href={GITHUB_URL} target="_blank" aria-label="GitHub">
+              <a className="has__tooltip" href={GITHUB_URL} target="_blank">
                 <svg className="icon icon--size-m" aria-hidden="true">
                   <use href="icons.svg#github" />
                 </svg>
+                <span className="tooltip">
+                  GitHub
+                  <span className="visually__hidden"> (opens in a new tab)</span>
+                  <svg aria-hidden="true" className="icon icon--size-s">
+                    <use href="icons.svg#arrow-up-right-small" />
+                  </svg>
+                </span>
               </a>
-              <a href={LINKEDIN_URL} target="_blank" aria-label="LinkedIn">
+              <a className="has__tooltip" href={LINKEDIN_URL} target="_blank">
                 <svg className="icon icon--size-m" aria-hidden="true">
                   <use href="icons.svg#linkedin" />
                 </svg>
+                <span className="tooltip">
+                  LinkedIn
+                  <span className="visually__hidden"> (opens in a new tab)</span>
+                  <svg aria-hidden="true" className="icon icon--size-s">
+                    <use href="icons.svg#arrow-up-right-small" />
+                  </svg>
+                </span>
               </a>
             </div>
           </div>
