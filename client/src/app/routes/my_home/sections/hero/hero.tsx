@@ -82,18 +82,22 @@ export default function HeroSection({
     timerRef.current = setTimeout(() => setIsRunning(true), 4000);
   }
 
-  const heroAnimatedMainText = heroFullname.split("").map((value, index) => {
-    return (
+  // Spaces don't animate, so only letters take a slot in the delay sequence
+  let letterIndex = 0;
+  const heroAnimatedMainText = heroFullname.split("").map((value, index) =>
+    value === " " ? (
+      <span aria-hidden="true" key={index} className="tippy__toes__space" />
+    ) : (
       <span
         aria-hidden="true"
         key={index}
         className="tippy__toes__lite"
-        style={{ animationDelay: `${index * 180}ms` }}
+        style={{ animationDelay: `${letterIndex++ * 180}ms` }}
       >
-        {value === " " ? "\u00A0" : value}
+        {value}
       </span>
-    );
-  });
+    ),
+  );
 
   return (
     <section className="hero">

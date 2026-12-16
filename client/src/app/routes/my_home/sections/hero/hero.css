@@ -185,12 +185,17 @@
   color: var(--tertiary);
 }
 
+.tippy__toes__space {
+  flex-shrink: 0;
+  width: 0.5em;
+}
+
 .animation-tippy_toes {
   display: flex;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .animation-tippy_toes.running > span:not(:hover) {
+  .animation-tippy_toes.running > .tippy__toes__lite:not(:hover) {
     animation: tiptoe 300ms ease;
   }
 }
